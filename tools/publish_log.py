@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-# state of a session in progress: the exercise under way and a running rest timer
-TRANSIENT = {"active", "restNow"}
+# state of a session in progress: the exercise under way and its running rest timers (restNow in logs from before per-exercise timers)
+TRANSIENT = {"active", "restsNow", "restNow"}
 PRIVATE = {"birthYear", "birthMonth"}
 
 
