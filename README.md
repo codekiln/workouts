@@ -8,6 +8,7 @@ Site: https://codekiln.github.io/workouts/
 
 - Open the site on your phone. The **Session** tab shows the day's workout. Saturday is Day 1.
 - Fill in load, reps and reps in reserve as you go. Entries save automatically.
+- **Workout notes** at the end of each session takes how long the workout took, in hours and minutes, and notes on the session as a whole. The **History** tab lists each day with its duration and notes.
 - On a lifting day, **Session order** lists the exercises in the order you do them. Move them, or pair two lifts to alternate their work sets; each exercise keeps its own rest timer, so both lifts of a pair can rest at once. Tuesday suggests pairing the bench press with pull-ups or lat pulldowns. The set list and the voice prompt follow the order you pick, and **Muscle groups** goes back to the plan order.
 - Set **Born** (year and month) at the top of the page to see heart-rate targets on the cardio days.
 - The log is saved in the browser you use and is not sent anywhere. Clearing the browser's site data erases it. Use **Export log** on the **History** tab to keep a backup or to move the log to another device, and **Import a file…** on the same tab to load it there.
@@ -99,6 +100,7 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
         }
       },
       "notes": "left knee a bit stiff",
+      "durMin": 72,
       "steps": 7200,
       "sleep": 7.5,
       "bw": 180
@@ -123,6 +125,7 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
 - Keys under `ex` are the exercise ids in `EX`, such as `back-squat`, `bench` or `easy-run`.
 - Lifts use `load`, `reps` and `rir`. Barbell lifts also keep the plates per side in `side` and the bar's weight in `barw`. Holds use `sec`. Cardio uses `min` or `rounds`, with `hr` and `note`. Timed rests are in `rests`. Rest timers still running are in `restsNow`, keyed by exercise id; sessions logged before per-exercise timers keep one as `restNow`.
 - `quiz` holds each finished quiz round, `srs` each **Review** card's schedule, `srslog` each rating, and `quiznotes` the notes written under quiz questions.
+- `notes` and `durMin` are the day's notes and the workout's duration in minutes, from **Workout notes**.
 - `settings.main.order` holds each lifting day's session order: `view` is `order` while **Session order** is showing, and `seq` lists the steps by exercise id, one id for straight sets and two for an alternating pair.
 - Every part but `type` is optional, so a file from before **Review** existed still imports.
 - Importing replaces any date or document that is in the file and keeps the rest.

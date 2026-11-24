@@ -381,6 +381,19 @@ details.exdet[open]>summary{margin-bottom:8px}
 .daynotes{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .daynotes label{display:flex;flex-direction:column;gap:4px}
 .daynotes input{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:var(--f-mono)}
+.daysum{margin-top:18px}
+.daysum .durrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 12px}
+.daysum .durrow label{display:inline-flex;align-items:center;gap:6px}
+.daysum .durrow input{width:64px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+.daysum .daynote{display:flex;flex-direction:column;gap:4px}
+.daysum textarea{min-height:110px;background:var(--bg);color:var(--fg)}
+ol.daylog{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
+ol.daylog li+li{border-top:1px solid var(--line);padding-top:10px}
+.dlh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:.88rem}
+.dlopen{background:none;border:0;padding:0;font-family:var(--f-display);font-size:1.15rem;font-weight:600;color:var(--fg);text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dlopen:hover{color:var(--accent)}
+.dldur{font-weight:500}
+.dln{margin:4px 0 0;white-space:pre-line;font-size:.9rem;max-width:72ch;overflow-wrap:anywhere}
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:16px}
 .book{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}

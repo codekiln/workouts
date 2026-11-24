@@ -1392,6 +1392,24 @@ function dayNav(k){
 function extrasHTML(p){return (p.extras||[]).map(x=>`<section class="panel"><h3>${esc(x.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(x.text)}${srcHTML(x.src)}</p>
   <div class="tags" style="margin-top:10px">${x.ex.map(id=>`<a class="tag ex" href="#ex-${id}">${esc(EX[id].name)} →</a>`).join("")}</div>
   ${x.v?`<div class="vids" style="margin-top:10px"><a class="vid" href="${esc(x.v.url)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(x.v.label)}</span><span class="t">${x.v.t}</span></a></div>`:""}</section>`).join("")}
+/* ---------- the day as a whole: how long the workout took (durMin, in minutes) and notes on it (notes), both on the session document ---------- */
+const durTxt=m=>{m=Math.round(num(m)||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} h ${r} min`:h?`${h} h`:`${r} min`};
+function daySummaryHTML(d){const m=num(d.durMin),h=m!=null&&m>=60?Math.floor(m/60):"",r=m!=null?m%60:"";
+  return `<section class="panel daysum" id="daysum" aria-labelledby="daysum-h"><h3 id="daysum-h">Workout notes</h3>
+   <div class="durrow" role="group" aria-labelledby="dur-l"><span class="lbl" id="dur-l">Duration</span>
+     <label><input id="durh" inputmode="numeric" value="${esc(h)}" placeholder="0" aria-label="Hours"> h</label>
+     <label><input id="durm" inputmode="numeric" value="${esc(r)}" placeholder="0" aria-label="Minutes"> min</label>
+     <span class="muted" id="durtxt">${m!=null?"= "+esc(durTxt(m)):""}</span></div>
+   <label class="daynote"><span class="lbl">Notes on the whole session</span><textarea id="notes" placeholder="How the workout went overall: energy, pain or fatigue, substitutions, what to change next time">${esc(d.notes??"")}</textarea></label>
+   <p class="muted" style="margin:6px 0 0;font-size:.82rem">Saved with this day's log. <a href="#history" data-goto="history">History</a> lists each day's duration and notes.</p></section>`}
+document.addEventListener("input",ev=>{const el=ev.target;if(el.id!=="durh"&&el.id!=="durm")return;
+  const v=id=>{const x=($("#"+id)?.value||"").trim();return x===""?null:Math.max(0,Math.round(+x))};
+  const h=v("durh"),m=v("durm"),d=ensureDoc();
+  if((h!=null&&isNaN(h))||(m!=null&&isNaN(m))){setStatus("Duration: enter whole hours and minutes, like 1 h 12 min.",true);return}
+  if(h==null&&m==null)delete d.durMin;else d.durMin=(h||0)*60+(m||0);
+  const t=$("#durtxt");if(t)t.textContent=d.durMin!=null?"= "+durTxt(d.durMin):"";queueSave()});
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-scrollto]");if(!t)return;
+  const n=document.getElementById(t.dataset.scrollto);if(n){n.scrollIntoView({block:"start",behavior:"smooth"});const f=n.querySelector("input,textarea");if(f)f.focus({preventScroll:true})}});
 function renderToday(){
   const k=state.doc?.day||dayFor(state.date), p=PLAN[k];
   const dayNotes=state.doc||{};
@@ -1399,7 +1417,8 @@ function renderToday(){
    ${dayNav(k)}
    <p class="qlink">${qlinkHtml()}</p>
    <div class="dayhead"><div><div class="lbl">${esc(fmtDate(state.date))} · ${k}</div><h2>${esc(p.wd)}: ${esc(p.title)}</h2><p>${esc(p.intro)}${srcHTML(p.src)} Allow ${esc(p.time)}.${srcHTML(p.tsrc)} <a href="${sitePage("My/Exercise/Body/Plan/"+PLANPAGE[k])}" target="_blank" rel="noopener">This day in the garden</a></p>${p.kind==="lift"?`<p class="rule">Book: two exercises per muscle group, one compound and one isolation, with a third compound only when needed, and three or four muscle groups per workout. Huberman's videos show several options for each slot; pick one per slot from its menu, not all of them.${srcHTML([["Kindle p. 160","exper"],["third compound, p. 147","thirdc"],["three or four groups, p. 159","groups34"]])}</p>`:""}</div>
-   <div class="controls"><label class="lbl" for="dayover">Plan</label><select id="dayover">${DAY_ORDER.map(d=>`<option value="${d}" ${d===k?"selected":""}>${d} · ${PLAN[d].title}</option>`).join("")}</select></div></div>
+   <div class="controls"><label class="lbl" for="dayover">Plan</label><select id="dayover">${DAY_ORDER.map(d=>`<option value="${d}" ${d===k?"selected":""}>${d} · ${PLAN[d].title}</option>`).join("")}</select>
+     <button type="button" class="btn" data-scrollto="daysum">${num(dayNotes.durMin)!=null?`Took ${esc(durTxt(dayNotes.durMin))} · notes ↓`:"Duration and notes ↓"}</button></div></div>
    ${k==="D6"?ivPanel():""}
    ${voicePanel(k)}
    ${DAYVID[k]?dayVideoPanel(k):""}
@@ -1410,12 +1429,12 @@ function renderToday(){
    ${extrasHTML(p)}
    ${extraLogged(p,k)}
    ${p.mob?`<div class="panel"><h3>Then the mobility circuit</h3><p class="muted" style="margin:6px 0 0">About ten minutes, logged on the <a href="#mobility" data-goto="mobility">Mobility circuit</a> tab for the same date.</p></div>`:""}
+   ${daySummaryHTML(dayNotes)}
    <div class="daynotes">
      <label><span class="lbl">Steps today</span><input id="steps" inputmode="numeric" value="${esc(dayNotes.steps??"")}" placeholder="toward ~7,000"></label>
      <label><span class="lbl">Sleep last night (h)</span><input id="sleep" inputmode="decimal" value="${esc(dayNotes.sleep??"")}"></label>
      <label><span class="lbl">Bodyweight (${state.unit})</span><input id="bw" inputmode="decimal" value="${esc(dayNotes.bw??"")}" placeholder="${esc(bwFor()??"")}"></label>
-   </div>
-   <label style="display:block;margin-top:12px"><span class="lbl">Notes: pain, fatigue, substitutions, etc.</span><textarea id="notes" placeholder="Anything worth remembering about this session: how it felt, what changed, reminders for next time">${esc(dayNotes.notes??"")}</textarea></label>`;
+   </div>`;
   $("#view").innerHTML=html;
   if(k==="D6")ivPaint();
 }
@@ -1480,7 +1499,14 @@ function renderHistory(){
     return `<div class="card"><h3>${esc(EX[id].name)}</h3>${spark(rows.map(r=>r.e))}
       <div class="lbl">best set · ${term("e1rm","est. 1RM")}</div><ol>${rows.slice(-6).reverse().map(r=>`<li>${fmtDate(r.d)} · ${esc(r.best.load??"BW")}×${esc(r.best.reps)} · ${Math.round(r.e)||"–"}</li>`).join("")}</ol></div>`}).join("");
   const cardio=dates.map(d=>{const ex=state.sessions[d].ex||{};return Object.keys(ex).filter(id=>EX[id]?.kind==="cardio").map(id=>{const s=ex[id].sets?.[0]||{};return `<li>${fmtDate(d)} · ${esc(EX[id].name)} · ${esc(s.min??s.rounds??"")}${s.min?" min":s.rounds?" rds":""}${s.hr?" · "+esc(s.hr)+" bpm":""}</li>`}).join("")}).join("");
-  $("#view").innerHTML=`<div class="dayhead"><div><h2>History</h2><p>${term("e1rm","Estimated one-rep max")} uses the Epley formula on each session's best set; it is a trend line, not a test.</p></div></div>
+  /* each day: plan day, duration and notes on the whole session, and what was logged; sessions from before these fields show what they have */
+  const days=dates.slice().reverse().map(d=>{const s=state.sessions[d]||{},k=s.day||dayFor(d),ex=s.ex||{};
+    const ids=Object.keys(ex).filter(id=>EX[id]&&workSets(ex[id]).length),n=ids.reduce((a,id)=>a+workSets(ex[id]).length,0),dur=num(s.durMin),nt=String(s.notes??"").trim();
+    if(!ids.length&&dur==null&&!nt)return "";
+    return `<li><div class="dlh"><button type="button" class="dlopen" data-open="${d}">${esc(fmtDate(d))} · ${esc(PLAN[k]?.title||k)}</button>${dur!=null?`<span class="num dldur">${esc(durTxt(dur))}</span>`:""}${ids.length?`<span class="muted">${ids.length} exercise${ids.length===1?"":"s"} · ${n} set${n===1?"":"s"}</span>`:""}</div>${nt?`<p class="dln">${esc(nt)}</p>`:""}</li>`}).join("");
+  $("#view").innerHTML=`<div class="dayhead"><div><h2>History</h2></div></div>
+    ${days?`<section class="panel"><h3>Sessions</h3><p class="muted" style="margin:4px 0 0;font-size:.86rem">Each day's duration and notes from Workout notes on the Session tab. Open a day to see or edit its log.</p><ol class="daylog">${days}</ol></section>`:""}
+    <div class="dayhead"><div><h3>Lifts</h3><p>${term("e1rm","Estimated one-rep max")} uses the Epley formula on each session's best set; it is a trend line, not a test.</p></div></div>
     <div class="hist">${cards||`<div class="empty">No lifting logged yet.</div>`}${cardio?`<div class="card"><h3>Cardio</h3><ol>${cardio}</ol></div>`:""}</div>`;
 }
 
