@@ -387,10 +387,8 @@ const PLAN={
         {ex:"leg-extension",grp:"Quadriceps",role:"Isolation",sets:2,unit:"reps",min:8,max:15,rest:[90,180]},
         {ex:"deadlift",grp:"Hamstrings",role:"Compound",alt:["glute-ham-raise"],sets:2,unit:"reps",min:6,max:10,rest:[180,300],note:"Pull from the floor with a straight bar, as Huberman does. He names the glute-ham raise as an alternative."},
         {ex:"lying-leg-curl",grp:"Hamstrings",role:"Isolation",alt:["seated-leg-curl","standing-leg-curl"],over:{"standing-leg-curl":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"Huberman names the standing leg curl as an alternative. A seated leg curl machine trains the same movement sitting up."},
-        {ex:"calf-raise",grp:"Calves",role:"Calf raise, machine",sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On the standing or angled calf-raise machine, as Huberman does.",
-          src:[["Day 2 video at 10:32",yt(HV.d2,632)],["11:03",yt(HV.d2,663)],["8–15, Kindle p. 166","repsiso"]]},
-        {ex:"single-leg-calf-raise",grp:"Calves",role:"Calf raise, single-leg",sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On a step, holding a dumbbell; log reps per leg.",
-          src:[["Day 2 video at 12:26",yt(HV.d2,746)],["isolation, 13:32",yt(HV.d2,812)]]}]},
+        {ex:"calf-raise",grp:"Calves",role:"Isolation",alt:["single-leg-calf-raise"],over:{"single-leg-calf-raise":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On the standing or angled calf-raise machine, as Huberman does. The single-leg raise on a step with a dumbbell is his alternative; log reps per leg.",
+          src:[["Day 2 video at 10:32",yt(HV.d2,632)],["11:03",yt(HV.d2,663)],["single-leg, 12:26",yt(HV.d2,746)],["isolation, 13:32",yt(HV.d2,812)],["8–15, Kindle p. 166","repsiso"]]}]},
   D3:{wd:"Monday",title:"Recovery",kind:"rest",time:"walks",
       intro:"Walk during the day. Optional gentle mobility; stay fresh for Tuesday.",src:[["rest day, Kindle p. 146","day3"]],
       blocks:[{ex:"walk",sets:1,unit:"min",min:15,max:40,note:"5–10 min after each meal plus breaks from sitting.",src:[["Kindle p. 138","walkmeals"],["sitting, p. 138","walk30"]]}]},
@@ -429,7 +427,7 @@ const PLAN={
           src:[["once or twice a week, Kindle p. 181","abs"],["Day 4 video at 13:00",yt(HV.d4,780)]],cue:{top:"Every set reached 5: move to the next stage (knee raise, L-sit, pike)",low:"A set fell short of 5: stay at this stage next time"}},
         {ex:"prone-wrist-curl",grp:"Optional",role:"Forearms",alt:["reverse-curl","reverse-wrist-roll","wrist-deviation","forearm-rotation","farmers-carry","dead-hang"],label:"Forearms",sets:3,sets2:4,unit:"reps",min:12,max:30,rest:[90,180],optional:true,
           over:{"farmers-carry":{unit:"sec",min:null,max:null},"dead-hang":{unit:"sec",min:null,max:null}},note:"Flexor and extensor movements from Jeff Cavaliere's forearm workout. The farmer's carry and dead hang go by time: log seconds.",src:[["Kindle p. 180","forearms"]]},
-        {ex:"calf-raise",grp:"Optional",role:"Calves",sets:2,unit:"reps",min:8,max:15,rest:[90,180],optional:true,note:"Huberman does calf raises twice a week, one of those days being leg day. Include it if Sunday's work has recovered.",src:[["Day 2 video at 10:32",yt(HV.d2,632)]]}],
+        {ex:"calf-raise",grp:"Optional",role:"Calves",alt:["single-leg-calf-raise"],over:{"single-leg-calf-raise":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],optional:true,note:"Huberman does calf raises twice a week, one of those days being leg day. Include it if Sunday's work has recovered.",src:[["Day 2 video at 10:32",yt(HV.d2,632)]]}],
       extras:[{title:"Optional neck",ex:["plate-neck-raise","chin-tuck"],v:V("Jeff Cavaliere · neck exercises",HV.neck,230),
         text:"The book lists neck work as optional on this day too. Huberman points to Jeff Cavaliere's neck video for this. The plan sets no sets or reps, so write what you did in the notes.",src:[["Kindle p. 146","week"]]}]}
 };
@@ -660,8 +658,11 @@ const restTxt=r=>r?(r[0]<120?r[0]+" s":r[0]/60+" min")+"–"+(r[1]/60)+" min res
 
 let state={date:iso(new Date()),view:"today",unit:"lb",age:null,sessions:{},doc:null,db:null,ready:false,choice:{},collapsed:new Set(),openDet:new Set()};
 try{const v=localStorage.getItem("wk.view");if(v&&v!=="exercise"&&v!=="equip")state.view=v}catch(e){}
-try{const c=JSON.parse(localStorage.getItem("wk.collapsed")||"[]");if(Array.isArray(c))state.collapsed=new Set(c)}catch(e){}
-function saveCollapsed(){try{localStorage.setItem("wk.collapsed",JSON.stringify([...state.collapsed]))}catch(e){}}
+/* every section starts collapsed: remember which ones are open; state.collapsed answers the inverse */
+const openSet=new Set();
+try{const c=JSON.parse(localStorage.getItem("wk.open")||"[]");if(Array.isArray(c))c.forEach(k=>openSet.add(k))}catch(e){}
+state.collapsed={has:k=>!openSet.has(k),add:k=>{openSet.delete(k)},delete:k=>{openSet.add(k)}};
+function saveCollapsed(){try{localStorage.setItem("wk.open",JSON.stringify([...openSet]))}catch(e){}}
 function toggleBar(keys){const all=keys.length&&keys.every(k=>state.collapsed.has(k));
   return `<div class="sessionbar"><button class="btn" data-collapse-all="${all?"expand":"collapse"}" data-keys="${keys.join(",")}">${all?"Expand all":"Collapse all"}</button></div>`}
 
@@ -1343,11 +1344,12 @@ ${example}
 Fields: lifts use load, reps, rir, rom (1 when the range of motion got shorter in that set, left out otherwise), and note when needed (plates per side on machines of unknown weight); one-side lifts add l and r (left and right reps) only when the sides differ; holds use sec (per side when the plan says per side); cardio uses min or rounds, plus hr and note. Any exercise can also take notes: free text about that exercise as a whole. Times are 24-hour local time. rest_s is seconds from the end of the previous set to the start of this one.${pairs?" In a pair, the previous set is that lift's own, not the other lift's.":""}${dayQuiz(k).length?" quiz lists every question you asked: its id, my answer as I said it, and correct as true or false.":""}
 `;
 }
-function voicePanel(k){
-  return `<section class="panel voice"><div class="vtop"><div><h3>Voice session</h3><p class="muted">Paste into a new ChatGPT chat, send it, then switch to voice. It coaches set by set, keeps last week's numbers and the rest times, and ends with a report.</p></div>
+function voicePanel(k){const K="voice-"+k,closed=state.collapsed.has(K);
+  return `<section class="panel voice setcount${closed?" closed":""}"><button class="tog" data-tog="${K}" aria-expanded="${!closed}" aria-controls="vbody-${k}"><span class="chev" aria-hidden="true"></span><h3>Voice session</h3></button>
+   <div class="scbody" id="vbody-${k}"><div class="vtop"><div><p class="muted">Paste into a new ChatGPT chat, send it, then switch to voice. It coaches set by set, keeps last week's numbers and the rest times, and ends with a report.</p></div>
    <div class="vbtns"><button type="button" class="btn primary" data-voice="copy">Copy prompt</button><button type="button" class="btn primary" data-voice="download">Download prompt</button></div></div>
    <details class="vmore"><summary>Preview the prompt</summary><textarea id="vprompt" readonly rows="10">${esc(voicePrompt(k))}</textarea></details>
-   <details class="vmore"><summary>Import the session report</summary><p class="muted" style="margin:6px 0">Paste the report (or just its JSON). Exercises in it replace what's logged for that date.</p><textarea id="vreport" rows="5" placeholder='{"type":"workout-voice-log", …}'></textarea><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-voice="import">Import</button><span class="muted" id="vmsg">${esc(state.voiceMsg||"")}</span></div></details></section>`;
+   <details class="vmore"><summary>Import the session report</summary><p class="muted" style="margin:6px 0">Paste the report (or just its JSON). Exercises in it replace what's logged for that date.</p><textarea id="vreport" rows="5" placeholder='{"type":"workout-voice-log", …}'></textarea><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-voice="import">Import</button><span class="muted" id="vmsg">${esc(state.voiceMsg||"")}</span></div></details></div></section>`;
 }
 function importReport(txt){
   let r;try{const a=txt.indexOf("{"),z=txt.lastIndexOf("}");r=JSON.parse(txt.slice(a,z+1))}catch(e){return "Couldn't read that. Paste the JSON block from the report."}
@@ -1939,10 +1941,11 @@ function dayVideoPanel(k){
   const list=V.ch.map((x,j)=>{const inPlan=x.ex.some(id=>planned.has(id));
     return `<li><button type="button" class="dvch${j===i?" on":""}" data-dv="${k}" data-ci="${j}" aria-current="${j===i}"><span class="num">${ts(x.s)}</span><span>${esc(x.t)}</span>${x.talk?`<span class="tag" title="Discussed, not demonstrated">talk</span>`:""}${inPlan?`<span class="tag plan" title="In today's plan">in plan</span>`:""}</button></li>`}).join("");
   const tr=c.tr.map(([s,t])=>`<li><button type="button" class="trl" data-seek="${s-c.s}"><span class="num">${ts(s)}</span></button><span>${t}</span></li>`).join("");
-  return `<section class="panel dayvid" id="dayvid-${k}" data-day="${k}" data-ci="${i}">
-    <div class="dvtop"><div><div class="lbl">Huberman's ${V.day} video · ${V.ch.length} chapters · each chapter opens on YouTube</div><h3>${esc(V.title)}</h3></div>
+  const K="vid-"+k,closed=state.collapsed.has(K);
+  return `<section class="panel dayvid setcount${closed?" closed":""}" id="dayvid-${k}" data-day="${k}" data-ci="${i}">
+    <div class="dvtop"><button class="tog" data-tog="${K}" aria-expanded="${!closed}" aria-controls="dvbody-${k}"><span class="chev" aria-hidden="true"></span><span><span class="lbl" style="display:block">Huberman's ${V.day} video · ${V.ch.length} chapters · each chapter opens on YouTube</span><h3>${esc(V.title)}</h3></span></button>
     <a class="btn" href="#exercises">All exercises</a></div>
-    <div class="dvgrid"><div class="dvmain">
+    <div class="dvgrid scbody" id="dvbody-${k}"><div class="dvmain">
       ${wkChapter(c)}
       <div class="cliphead"><b>${esc(c.t)}</b><span class="num muted">${ts(c.s)}–${ts(c.e)}</span></div>
       ${c.talk?`<p class="talk">Discussed only: the video doesn't demonstrate this exercise.</p>`:""}

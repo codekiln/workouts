@@ -16,7 +16,7 @@ Site: https://codekiln.github.io/workouts/
 
 ## Coaching by voice
 
-1. On the **Session** tab, press **Copy prompt** under **Voice session**.
+1. On the **Session** tab, open **Voice session** and press **Copy prompt**.
 2. Paste it into a new chat in ChatGPT, or any assistant with a voice mode, send it, then switch to voice.
 3. Say "starting" and "done, 135 for 8, two left" as you go. When you say "wrap up", the assistant gives a JSON report.
 4. Paste the report into **Import the session report** on the **Session** tab, or save it as a file and use **Import a file…** on the **History** tab.
