@@ -8,13 +8,15 @@ Site: https://codekiln.github.io/workouts/
 
 - Open the site on your phone. The **Session** tab shows the day's workout. Saturday is Day 1.
 - Fill in load, reps and reps in reserve as you go. Entries save automatically.
+- **Workout notes** at the end of each session takes how long the workout took, in hours and minutes, and notes on the session as a whole. The **History** tab lists each day with its duration and notes.
+- On a lifting day, **Session order** lists the exercises in the order you do them. Move them, or pair two lifts to alternate their work sets; each exercise keeps its own rest timer, so both lifts of a pair can rest at once. Tuesday suggests pairing the bench press with pull-ups or lat pulldowns. The set list and the voice prompt follow the order you pick, and **Muscle groups** goes back to the plan order.
 - Set **Born** (year and month) at the top of the page to see heart-rate targets on the cardio days.
 - The log is saved in the browser you use and is not sent anywhere. Clearing the browser's site data erases it. Use **Export log** on the **History** tab to keep a backup or to move the log to another device, and **Import a file…** on the same tab to load it there.
 - The page also shows codekiln's published log, from `data/log.json`, on every date your browser has no session of its own.
 
 ## Coaching by voice
 
-1. On the **Session** tab, press **Copy prompt** under **Voice session**.
+1. On the **Session** tab, open **Voice session** and press **Copy prompt**.
 2. Paste it into a new chat in ChatGPT, or any assistant with a voice mode, send it, then switch to voice.
 3. Say "starting" and "done, 135 for 8, two left" as you go. When you say "wrap up", the assistant gives a JSON report.
 4. Paste the report into **Import the session report** on the **Session** tab, or save it as a file and use **Import a file…** on the **History** tab.
@@ -63,6 +65,7 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
   - `DESC`: plain-language description of each exercise
   - `EQUIP` and `EXEQ`: the equipment, and which exercises use it
   - `PLAN`: the seven days, each a list of blocks with sets, rep range and rest
+  - `ORDER_SUGGEST`: the session order **Session order** suggests for a day, with the reason it shows
   - `MOB_BLOCKS`: the mobility circuit
   - `HVID`: the chapters of Huberman's Day 2, 4 and 7 videos, with transcripts and the exercises each shows
   - `CITE` and `KLOC`: where each rule is in the book, as links to codekiln's notes and Kindle locations
@@ -76,7 +79,7 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
 - `img/`: exercise photos from Wikimedia Commons; each photo's author and licence are in its caption on the page
 - `tools/sync_from_artifact.py`: rebuilds `index.html`, `style.css` and `app.js` from the artifact. Save the artifact's HTML to a file, then run `python3 -I tools/sync_from_artifact.py path/to/artifact.html` from the repository root. It stops without writing anything when the artifact has changed in a way it can't convert, and names the part.
 - `tools/photos.json`: which file in `img/` holds each Wikimedia Commons photo the artifact uses. A photo missing from it is left off the page, with a warning from the script.
-- `tools/publish_log.py`: rebuilds `data/log.json` from the artifact's log. Save each of the artifact's `sessions/YYYY-MM-DD` documents to a folder as `YYYY-MM-DD.json`, then run `python3 -I tools/publish_log.py path/to/folder` from the repository root. It writes sessions only, without the exercise in progress or a running rest timer, and leaves out birth year and month.
+- `tools/publish_log.py`: rebuilds `data/log.json` from the artifact's log. Save each of the artifact's `sessions/YYYY-MM-DD` documents to a folder as `YYYY-MM-DD.json`, then run `python3 -I tools/publish_log.py path/to/folder` from the repository root. It writes sessions only, without the exercise in progress or running rest timers, and leaves out birth year and month.
 
 ## Log format
 
@@ -97,6 +100,7 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
         }
       },
       "notes": "left knee a bit stiff",
+      "durMin": 72,
       "steps": 7200,
       "sleep": 7.5,
       "bw": 180
@@ -106,13 +110,22 @@ Edit a file on GitHub by opening it, pressing the pencil icon, and then **Commit
   "quiznotes": {},
   "srs": {},
   "srslog": {},
-  "settings": { "main": { "unit": "lb", "birthYear": 1990, "birthMonth": 4 } }
+  "settings": {
+    "main": {
+      "unit": "lb",
+      "birthYear": 1990,
+      "birthMonth": 4,
+      "order": { "D4": { "view": "order", "seq": [["bench", "pull-up"], ["dumbbell-fly"], ["dip"], ["dumbbell-row"], ["back-ext"], ["hanging-leg-raise"]] } }
+    }
+  }
 }
 ```
 
 - `day` is `D1` (Saturday) to `D7` (Friday).
 - Keys under `ex` are the exercise ids in `EX`, such as `back-squat`, `bench` or `easy-run`.
-- Lifts use `load`, `reps` and `rir`. Barbell lifts also keep the plates per side in `side` and the bar's weight in `barw`. Holds use `sec`. Cardio uses `min` or `rounds`, with `hr` and `note`. Timed rests are in `rests`.
+- Lifts use `load`, `reps` and `rir`. Barbell lifts also keep the plates per side in `side` and the bar's weight in `barw`. Holds use `sec`. Cardio uses `min` or `rounds`, with `hr` and `note`. Timed rests are in `rests`. Rest timers still running are in `restsNow`, keyed by exercise id; sessions logged before per-exercise timers keep one as `restNow`.
 - `quiz` holds each finished quiz round, `srs` each **Review** card's schedule, `srslog` each rating, and `quiznotes` the notes written under quiz questions.
+- `notes` and `durMin` are the day's notes and the workout's duration in minutes, from **Workout notes**.
+- `settings.main.order` holds each lifting day's session order: `view` is `order` while **Session order** is showing, and `seq` lists the steps by exercise id, one id for straight sets and two for an alternating pair.
 - Every part but `type` is optional, so a file from before **Review** existed still imports.
 - Importing replaces any date or document that is in the file and keeps the rest.

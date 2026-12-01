@@ -387,10 +387,8 @@ const PLAN={
         {ex:"leg-extension",grp:"Quadriceps",role:"Isolation",sets:2,unit:"reps",min:8,max:15,rest:[90,180]},
         {ex:"deadlift",grp:"Hamstrings",role:"Compound",alt:["glute-ham-raise"],sets:2,unit:"reps",min:6,max:10,rest:[180,300],note:"Pull from the floor with a straight bar, as Huberman does. He names the glute-ham raise as an alternative."},
         {ex:"lying-leg-curl",grp:"Hamstrings",role:"Isolation",alt:["seated-leg-curl","standing-leg-curl"],over:{"standing-leg-curl":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"Huberman names the standing leg curl as an alternative. A seated leg curl machine trains the same movement sitting up."},
-        {ex:"calf-raise",grp:"Calves",role:"Calf raise, machine",sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On the standing or angled calf-raise machine, as Huberman does.",
-          src:[["Day 2 video at 10:32",yt(HV.d2,632)],["11:03",yt(HV.d2,663)],["8–15, Kindle p. 166","repsiso"]]},
-        {ex:"single-leg-calf-raise",grp:"Calves",role:"Calf raise, single-leg",sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On a step, holding a dumbbell; log reps per leg.",
-          src:[["Day 2 video at 12:26",yt(HV.d2,746)],["isolation, 13:32",yt(HV.d2,812)]]}]},
+        {ex:"calf-raise",grp:"Calves",role:"Isolation",alt:["single-leg-calf-raise"],over:{"single-leg-calf-raise":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],note:"On the standing or angled calf-raise machine, as Huberman does. The single-leg raise on a step with a dumbbell is his alternative; log reps per leg.",
+          src:[["Day 2 video at 10:32",yt(HV.d2,632)],["11:03",yt(HV.d2,663)],["single-leg, 12:26",yt(HV.d2,746)],["isolation, 13:32",yt(HV.d2,812)],["8–15, Kindle p. 166","repsiso"]]}]},
   D3:{wd:"Monday",title:"Recovery",kind:"rest",time:"walks",
       intro:"Walk during the day. Optional gentle mobility; stay fresh for Tuesday.",src:[["rest day, Kindle p. 146","day3"]],
       blocks:[{ex:"walk",sets:1,unit:"min",min:15,max:40,note:"5–10 min after each meal plus breaks from sitting.",src:[["Kindle p. 138","walkmeals"],["sitting, p. 138","walk30"]]}]},
@@ -429,7 +427,7 @@ const PLAN={
           src:[["once or twice a week, Kindle p. 181","abs"],["Day 4 video at 13:00",yt(HV.d4,780)]],cue:{top:"Every set reached 5: move to the next stage (knee raise, L-sit, pike)",low:"A set fell short of 5: stay at this stage next time"}},
         {ex:"prone-wrist-curl",grp:"Optional",role:"Forearms",alt:["reverse-curl","reverse-wrist-roll","wrist-deviation","forearm-rotation","farmers-carry","dead-hang"],label:"Forearms",sets:3,sets2:4,unit:"reps",min:12,max:30,rest:[90,180],optional:true,
           over:{"farmers-carry":{unit:"sec",min:null,max:null},"dead-hang":{unit:"sec",min:null,max:null}},note:"Flexor and extensor movements from Jeff Cavaliere's forearm workout. The farmer's carry and dead hang go by time: log seconds.",src:[["Kindle p. 180","forearms"]]},
-        {ex:"calf-raise",grp:"Optional",role:"Calves",sets:2,unit:"reps",min:8,max:15,rest:[90,180],optional:true,note:"Huberman does calf raises twice a week, one of those days being leg day. Include it if Sunday's work has recovered.",src:[["Day 2 video at 10:32",yt(HV.d2,632)]]}],
+        {ex:"calf-raise",grp:"Optional",role:"Calves",alt:["single-leg-calf-raise"],over:{"single-leg-calf-raise":{perSide:true}},sets:2,unit:"reps",min:8,max:15,rest:[90,180],optional:true,note:"Huberman does calf raises twice a week, one of those days being leg day. Include it if Sunday's work has recovered.",src:[["Day 2 video at 10:32",yt(HV.d2,632)]]}],
       extras:[{title:"Optional neck",ex:["plate-neck-raise","chin-tuck"],v:V("Jeff Cavaliere · neck exercises",HV.neck,230),
         text:"The book lists neck work as optional on this day too. Huberman points to Jeff Cavaliere's neck video for this. The plan sets no sets or reps, so write what you did in the notes.",src:[["Kindle p. 146","week"]]}]}
 };
@@ -470,6 +468,85 @@ const MNAME={quads:"Quadriceps",hamstrings:"Hamstrings",glutes:"Glutes",calves:"
 const MORDER=Object.keys(MNAME);
 function pickEx(b,bi,dayKey){const logged=Object.keys((state.doc&&state.doc.ex)||{});
   return state.choice[dayKey+":"+bi]||[b.ex,...(b.alt||[])].find(id=>logged.includes(id))||b.ex}
+/* ---------- session order: a lift day's exercises in the order they're done. Each step is one exercise in straight sets,
+   or a pair whose work sets alternate. Kept per plan day in settings/main as order[k]={view,seq}: view "order" shows it on
+   Session, and seq lists the steps by each block's ex in PLAN, e.g. [["bench","pull-up"],["dumbbell-fly"],…] ---------- */
+const ORDER_SUGGEST={D4:{seq:[["bench","pull-up"],["dumbbell-fly"],["dip"],["dumbbell-row"],["back-ext"],["hanging-leg-raise"]],
+  text:"Alternate the bench press with pull-ups or lat pulldowns, then the rest in plan order, with hanging leg raises last. Keep dips out of the bench and fly rests: they share chest and shoulder work. The dumbbell fly and dumbbell row also pair; count both sides of a row as one set."}};
+const GALPIN="https://www.hubermanlab.com/episode/dr-andy-galpin-how-to-build-strength-muscle-size-and-endurance?timestamp=1650";
+const galpinSrc=[["Huberman Lab with Andy Galpin at 27:30",GALPIN]];
+const restSrc=[["rest, Kindle p. 148","restsum"],["warm-up rest, p. 148","restwu"],["p. 171","rest"],["clock or feel, p. 172","restclock"]];
+const planSeq=k=>(PLAN[k]?.blocks||[]).map(b=>[b.ex]);
+function normSeq(k,seq){const keys=(PLAN[k]?.blocks||[]).map(b=>b.ex),seen=new Set(),out=[];
+  (Array.isArray(seq)?seq:[]).forEach(s=>{const g=(Array.isArray(s)?s:[s]).filter(x=>keys.includes(x)&&!seen.has(x)).slice(0,2);g.forEach(x=>seen.add(x));if(g.length)out.push(g)});
+  keys.forEach(x=>{if(!seen.has(x))out.push([x])});return out}
+const orderOn=k=>!!(PLAN[k]&&PLAN[k].kind==="lift"&&state.order?.[k]?.view==="order");
+const savedSeq=k=>normSeq(k,state.order?.[k]?.seq||planSeq(k));
+const daySeq=k=>orderOn(k)?savedSeq(k):planSeq(k);
+const stepLab=s=>String.fromCharCode(65+s);
+/* the day's exercises in the selected order: block, index in PLAN, step, place in a pair, and label (B for a step, A1 and A2 in a pair) */
+function dayItems(k){const B=PLAN[k]?.blocks||[];
+  return daySeq(k).flatMap((g,s)=>g.map((key,j)=>{const i=B.findIndex(b=>b.ex===key);
+    return {b:B[i],i,ck:k+":"+i,step:s,pos:j,pair:g.length>1,lab:stepLab(s)+(g.length>1?j+1:"")}}))}
+/* the exercise that alternates with exId today, if any */
+function partnerOf(exId,k){k=k||state.doc?.day||dayFor(state.date);if(!orderOn(k))return null;
+  const it=dayItems(k),me=it.find(x=>x.pair&&pickEx(x.b,x.i,k)===exId);if(!me)return null;
+  const o=it.find(x=>x.step===me.step&&x.pos!==me.pos);return o?pickEx(o.b,o.i,k):null}
+/* a pair's sets in the order they're done: both warm-ups, then the work sets alternating */
+function pairSeq(k,xs){const L=xs.map(x=>{const id=pickEx(x.b,x.i,k),b=forEx(x.b,id);return {lab:x.lab,wu:warmups(b,x.i,k).length,n:maxSets(b),u:b.unit}});
+  const out=[];L.forEach(l=>{for(let j=0;j<l.wu;j++)out.push([l.lab+" W"+(j+1),"wu"])});
+  for(let j=0;j<Math.max(...L.map(l=>l.n));j++)L.forEach(l=>{if(j<l.n)out.push([l.lab+" "+(l.u==="sec"?"H":"S")+(j+1),"work"])});
+  return out}
+const seqHTML=a=>`<ol class="ordseq" aria-label="Set order">${a.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ol>`;
+const sharedMain=(a,b)=>EX[a].m.p.filter(m=>EX[b].m.p.includes(m));
+function orderHead(k,xs){
+  if(xs.length<2)return `<div class="ordhead"><span class="ordlab">${stepLab(xs[0].step)}</span><span class="muted">Straight sets</span></div>`;
+  const ids=xs.map(x=>pickEx(x.b,x.i,k)),sh=sharedMain(ids[0],ids[1]);
+  return `<div class="ordhead"><h3><span class="ordlab">${stepLab(xs[0].step)}</span>${xs.map((x,j)=>`<small class="mono muted" style="font-size:.8rem">${x.lab}</small> ${esc(EX[ids[j]].name)}`).join(" ⇄ ")}</h3>
+    <p>Alternating pair: warm up both, then alternate work sets. Each lift rests on its own clock; start the other lift about 90 seconds after a set, and lengthen the gap if reps, form or readiness drop.${srcHTML(galpinSrc)}${sh.length?` <b>Both work the ${esc(sh.map(m=>MNAME[m].toLowerCase()).join(" and "))}</b>, so each set eats into the other's recovery.`:""}</p>
+    ${seqHTML(pairSeq(k,xs))}</div>`}
+function orderToggle(k){const on=orderOn(k);
+  return `<div class="ordview"><span class="lbl" id="ordv-${k}">Show</span><div class="seg2" role="group" aria-labelledby="ordv-${k}"><button type="button" data-ordview="groups" data-k="${k}" aria-pressed="${!on}">Muscle groups</button><button type="button" data-ordview="order" data-k="${k}" aria-pressed="${on}">Session order</button></div>
+    <span class="muted" style="font-size:.84rem">${on?"Your order, with alternating pairs. The set list and the voice prompt follow it.":"The book's muscle groups in plan order, each exercise in straight sets."}</span></div>`}
+function orderPanel(k){const seq=savedSeq(k),B=PLAN[k].blocks,sug=ORDER_SUGGEST[k],K="ord-"+k,closed=state.collapsed.has(K);
+  const idOf=key=>{const i=B.findIndex(b=>b.ex===key);return pickEx(B[i],i,k)},blk=key=>B.find(b=>b.ex===key);
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),isSug=sug&&same(seq,normSeq(k,sug.seq)),isPlan=same(seq,planSeq(k));
+  const rows=seq.map((g,s)=>{const L=stepLab(s),ids=g.map(idOf),last=s===seq.length-1,canPair=g.length===1&&!last&&seq[s+1].length===1;
+    const sh=g.length>1?sharedMain(ids[0],ids[1]):[];
+    const sub=g.length>1?(sh.length?`Alternating · both work the ${sh.map(m=>MNAME[m].toLowerCase()).join(" and ")}`:"Alternating work sets"):`Straight sets${blk(g[0]).optional?" · optional":""}`;
+    return `<li class="${g.length>1?"pair":""}"><span class="ordlab">${L}</span><span class="ordnames">${g.map((key,j)=>`<b>${g.length>1?`<small>${L}${j+1}</small>`:""}${esc(EX[ids[j]].name)}</b>`).join("")}<span>${esc(sub)}</span></span>
+      <span class="ordbtns"><button type="button" class="btn" data-ord="up" data-k="${k}" data-s="${s}" ${s?"":"disabled"} aria-label="Move ${L} earlier">↑</button><button type="button" class="btn" data-ord="down" data-k="${k}" data-s="${s}" ${last?"disabled":""} aria-label="Move ${L} later">↓</button>${g.length>1?`<button type="button" class="btn" data-ord="swap" data-k="${k}" data-s="${s}" aria-label="Swap which lift of ${L} goes first">Swap</button><button type="button" class="btn" data-ord="split" data-k="${k}" data-s="${s}" aria-label="Split ${L} into straight sets">Split</button>`:canPair?`<button type="button" class="btn" data-ord="pair" data-k="${k}" data-s="${s}" aria-label="Alternate ${esc(EX[ids[0]].name)} with ${esc(EX[idOf(seq[s+1][0])].name)}">Pair with ${stepLab(s+1)}</button>`:""}</span></li>`}).join("");
+  const brief=seq.map((g,s)=>stepLab(s)+" "+g.map(key=>EX[idOf(key)].name).join(" ⇄ ")).join(" · ");
+  return `<section class="panel setcount ordpanel${closed?" closed":""}"><button class="tog" data-tog="${K}" aria-expanded="${!closed}" aria-controls="ordbody-${k}"><span class="chev" aria-hidden="true"></span><h3>Session order</h3>${closed?`<span class="muted" style="font-size:.85rem">${esc(brief)}</span>`:""}</button>
+   <div class="scbody" id="ordbody-${k}">
+   <p class="muted" style="margin:6px 0 0;max-width:72ch">A pair alternates two lifts that work different main muscles, such as a push and a pull. On Huberman Lab, Andy Galpin suggests training another muscle group while the first lift's rest clock runs. Huberman says he could alternate push and pull sets, gives the overhead press with weighted pull-ups as an example, and would accept a small drop in reps or load to save time. Galpin favors uninterrupted rest when strength is the priority.${srcHTML(galpinSrc)}</p>
+   <p class="muted" style="margin:6px 0 0;max-width:72ch">Each lift keeps the book's rest from the end of one of its work sets to the start of its next: 3–5 minutes for a compound lift, 90 seconds to 3 minutes for an isolation lift, and 1–2 minutes between warm-up sets. The other lift's set goes inside that rest.${srcHTML(restSrc)}</p>
+   ${sug&&!isSug?`<div class="ordsug"><p><span class="lbl">Suggested for ${esc(PLAN[k].wd)}</span><br>${esc(sug.text)}</p><button type="button" class="btn primary" data-ord="suggest" data-k="${k}">Use this order</button></div>`:""}
+   <ol class="ordlist">${rows}</ol>
+   <div class="ordfoot">${isPlan?"":`<button type="button" class="btn" data-ord="reset" data-k="${k}">Back to plan order</button>`}${isSug?`<span class="muted" style="font-size:.84rem">This is the suggested order for ${esc(PLAN[k].wd)}.</span>`:""}</div></div></section>`}
+function orderList(k){const it=dayItems(k);
+  return toggleBar(it.map(x=>x.ck))+daySeq(k).map((g,s)=>{const xs=it.filter(x=>x.step===s);return orderHead(k,xs)+xs.map(x=>sheet(x.b,x.i,k)).join("")}).join("")}
+/* order edits save to settings/main one write at a time; a snapshot that lands meanwhile keeps the edit on screen */
+let orderWrites=Promise.resolve(),orderPending=0;
+function setOrder(k,patch){state.order=Object.assign({},state.order);state.order[k]=Object.assign({},state.order[k],patch);render();
+  if(!state.db)return;orderPending++;const data={order:JSON.parse(JSON.stringify(state.order)),updatedAt:new Date().toISOString()};
+  orderWrites=orderWrites.then(async()=>{const ref=state.db.doc("settings/main");
+    try{await ref.update(data)}catch(e){try{if(state.settingsSeen)throw e;await ref.set(data)}catch(e2){setStatus("Couldn't save the session order ("+(e2.code||e2.message||"error")+").",true)}}
+  }).finally(()=>{orderPending--})}
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-ord],[data-ordview]");if(!t||t.disabled)return;
+  const k=t.dataset.k;if(!PLAN[k])return;
+  if(t.dataset.ordview){setOrder(k,{view:t.dataset.ordview});const n=document.querySelector(`[data-ordview="${t.dataset.ordview}"][data-k="${k}"]`);if(n)n.focus();return}
+  const a=t.dataset.ord,s=+t.dataset.s,seq=savedSeq(k).map(g=>g.slice());let to=s;
+  if(a==="up"&&s>0){[seq[s-1],seq[s]]=[seq[s],seq[s-1]];to=s-1}
+  else if(a==="down"&&s<seq.length-1){[seq[s+1],seq[s]]=[seq[s],seq[s+1]];to=s+1}
+  else if(a==="pair"&&seq[s+1]&&seq[s].length===1&&seq[s+1].length===1)seq.splice(s,2,[seq[s][0],seq[s+1][0]]);
+  else if(a==="split"&&seq[s].length>1)seq.splice(s,1,[seq[s][0]],[seq[s][1]]);
+  else if(a==="swap"&&seq[s].length>1)seq[s].reverse();
+  else if(a==="reset")seq.splice(0,seq.length,...planSeq(k));
+  else if(a==="suggest"&&ORDER_SUGGEST[k])seq.splice(0,seq.length,...normSeq(k,ORDER_SUGGEST[k].seq));
+  else return;
+  setOrder(k,{seq});
+  const n=document.querySelector(`[data-ord="${a}"][data-k="${k}"][data-s="${to}"]:not([disabled])`)||document.querySelector(`.ordlist [data-k="${k}"][data-s="${to}"]:not([disabled])`)||document.querySelector(`[data-tog="ord-${k}"]`);if(n)n.focus()});
 function musclesHTML(m){
   return m.p.map(k=>MUS[k]?`<button type="button" class="mg p term" data-mterm="${k}" aria-expanded="false" aria-controls="gloss">${esc(MNAME[k]||k)}</button>`:`<span class="mg p">${esc(MNAME[k]||k)}</span>`).join("")+(m.s.length?`<span class="mg s">also ${m.s.map(k=>mterm(k,esc((MNAME[k]||k).toLowerCase()))).join(", ")}</span>`:"");
 }
@@ -581,8 +658,11 @@ const restTxt=r=>r?(r[0]<120?r[0]+" s":r[0]/60+" min")+"–"+(r[1]/60)+" min res
 
 let state={date:iso(new Date()),view:"today",unit:"lb",age:null,sessions:{},doc:null,db:null,ready:false,choice:{},collapsed:new Set(),openDet:new Set()};
 try{const v=localStorage.getItem("wk.view");if(v&&v!=="exercise"&&v!=="equip")state.view=v}catch(e){}
-try{const c=JSON.parse(localStorage.getItem("wk.collapsed")||"[]");if(Array.isArray(c))state.collapsed=new Set(c)}catch(e){}
-function saveCollapsed(){try{localStorage.setItem("wk.collapsed",JSON.stringify([...state.collapsed]))}catch(e){}}
+/* every section starts collapsed: remember which ones are open; state.collapsed answers the inverse */
+const openSet=new Set();
+try{const c=JSON.parse(localStorage.getItem("wk.open")||"[]");if(Array.isArray(c))c.forEach(k=>openSet.add(k))}catch(e){}
+state.collapsed={has:k=>!openSet.has(k),add:k=>{openSet.delete(k)},delete:k=>{openSet.add(k)}};
+function saveCollapsed(){try{localStorage.setItem("wk.open",JSON.stringify([...openSet]))}catch(e){}}
 function toggleBar(keys){const all=keys.length&&keys.every(k=>state.collapsed.has(k));
   return `<div class="sessionbar"><button class="btn" data-collapse-all="${all?"expand":"collapse"}" data-keys="${keys.join(",")}">${all?"Expand all":"Collapse all"}</button></div>`}
 
@@ -929,7 +1009,8 @@ const QSETS={review:"Review",muscles:"Muscle groups",plan:"How the plan works",m
    one light set before each later lift, this page's reading of the book's 1–3-per-exercise range */
 function warmups(b,bi,dayKey){
   if(b.unit!=="reps"||!PLAN[dayKey])return [];
-  const first=PLAN[dayKey].blocks.findIndex(x=>x.unit==="reps")===bi;
+  /* the first lift in the selected order gets the ramp */
+  const first=(dayItems(dayKey).find(x=>x.b.unit==="reps")||{}).i===bi;
   if(first)return b.min<=7?[[40,"6–10"],[65,"4–8"],[75,"2–4"]]:[[40,"6–10"],[65,"4–8"]];
   return [[40,"6–10"]];
 }
@@ -1106,14 +1187,14 @@ function sheet(b,bi,dayKey){
   const restLog=restsDone.length?`<span class="restlog">Rests logged: ${restsDone.map(r=>fmtClock(r.sec)).join(" · ")}</span>`:"";
   const restAttrs=b.rest?`data-rest="${b.rest[0]},${b.rest[1]}" data-restname="${esc(e.name)}" data-restex="${exId}"`:"";
   /* a rest running for this exercise: the rest buttons turn into a live "Resting" readout that ends it, and it keeps running after Mark done */
-  const restingHere=!!(rest&&rest.ex===exId);
-  const restLive=restingHere?`⏱ Resting <span class="num" data-restlive>${fmtClock((Date.now()-rest.t0)/1000)}</span> · End`:"";
+  const myRest=rests.get(exId),restingHere=!!myRest;
+  const restLive=restingHere?`⏱ Resting <span class="num" data-restlive="${exId}">${fmtClock((Date.now()-myRest.t0)/1000)}</span> · End`:"";
   return `<article class="sheet ${cls}${closed?" closed":""}${isDone?" isdone":""}${isActive?" isactive":""}" data-exsheet="${exId}">
     <header class="sh">
       <button class="tog" data-tog="${choiceKey}" aria-expanded="${!closed}" aria-controls="body-${choiceKey.replace(/\W/g,"-")}"><span class="chev" aria-hidden="true"></span><h3>${isDone?"✓ ":""}${esc(e.name)}</h3></button>
       <span class="dose">${esc(doseTxt(b))}</span>${b.role?`<span class="chip rolechip">${esc(b.role)}${b.alt?" · pick one":""}</span>`:""}${altSel}
       <span class="mgroups" aria-label="Muscle groups">${musclesHTML(e.m)}</span>
-      <span class="shchips">${isDone?"":`<button type="button" class="btn actbtn" data-active="${exId}" data-ck="${choiceKey}" ${restAttrs.replace("data-rest=","data-arest=")} aria-pressed="${isActive}">${isActive?"● In progress":"▶ Start"}</button>`}${restingHere?`<button type="button" class="btn hdrrest resting" data-reststop="1" aria-label="Rest in progress: tap to end it">${restLive}</button>`:b.rest&&isActive?`<button type="button" class="btn hdrrest" ${restAttrs}>⏱ Start rest</button>`:""}<button type="button" class="btn donebtn" data-done="${exId}" data-ck="${choiceKey}" aria-pressed="${isDone}">${isDone?"✓ Done":"Mark done"}</button><a class="exlink" href="#ex-${exId}">Exercise page &amp; clips →</a>${prog}${closed&&v.cls?`<span class="chip ${v.cls}">${v.cls==="up"?"add load":v.cls==="down"?"reduce":"hold load"}</span>`:""}${b.optional?`<span class="chip opt">optional</span>`:""}${e.custom?`<span class="chip opt">custom · not in the book</span>`:""}</span>
+      <span class="shchips">${isDone?"":`<button type="button" class="btn actbtn" data-active="${exId}" data-ck="${choiceKey}" ${restAttrs.replace("data-rest=","data-arest=")} aria-pressed="${isActive}">${isActive?"● In progress":"▶ Start"}</button>`}${restingHere?`<button type="button" class="btn hdrrest resting" data-reststop="${exId}" aria-label="Rest in progress: tap to end it">${restLive}</button>`:b.rest&&isActive?`<button type="button" class="btn hdrrest" ${restAttrs}>⏱ Start rest</button>`:""}<button type="button" class="btn donebtn" data-done="${exId}" data-ck="${choiceKey}" aria-pressed="${isDone}">${isDone?"✓ Done":"Mark done"}</button><a class="exlink" href="#ex-${exId}">Exercise page &amp; clips →</a>${prog}${closed&&v.cls?`<span class="chip ${v.cls}">${v.cls==="up"?"add load":v.cls==="down"?"reduce":"hold load"}</span>`:""}${b.optional?`<span class="chip opt">optional</span>`:""}${e.custom?`<span class="chip opt">custom · not in the book</span>`:""}</span>
       ${closed&&v.last?`<p class="lastline" style="margin:4px 0 0">${lastLine(v)}</p>`:""}
       ${!closed&&DESC[exId]?`<p class="desc">${esc(DESC[exId][0])}</p>`:""}
       ${!closed?eqTags(exId):""}
@@ -1139,7 +1220,7 @@ function sheet(b,bi,dayKey){
         ${e.bar&&b.unit==="reps"?`<label class="barw"><span class="lbl">Bar</span><input id="in-${exId}-barw" inputmode="decimal" data-barw="${exId}" value="${barFor(exId)}" aria-label="Bar weight for ${esc(e.name)}"> ${state.unit} · each set's total is the bar plus twice the plates per side</label>`:""}
         ${BWX.has(exId)&&b.unit==="reps"?`<div class="barw bwrow"><label><span class="lbl">Bodyweight</span><input id="in-${exId}-bwt" inputmode="decimal" data-bwt="1" value="${esc(bwFor()??"")}" placeholder="enter once" aria-label="Your bodyweight in ${state.unit}, saved with this session"> ${state.unit}</label><label><span class="lbl">Added</span><input id="in-${exId}-add" data-bwadd="${exId}" value="${esc(entry.add??"")}" placeholder="none" aria-label="Weight added to every set of ${esc(e.name)}: plus for a belt, minus for an assisted machine"> ${state.unit}</label><span>Every set is ${bwLoad(entry.add)}${num(entry.add)?"":": your bodyweight"}. Fill Added only for a weight belt (+25) or an assisted machine (−40). Bodyweight carries over to later sessions until you change it.</span></div>`:""}
         <div class="logwrap"><table class="log${b.unit==="reps"?" wide":""}"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
-        <div class="logfoot"><span class="lastline">${lastLine(v)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${restingHere?`<button class="btn resting" data-reststop="1" aria-label="Rest in progress: tap to end it">${restLive}</button>`:b.rest?`<button class="btn" data-rest="${b.rest[0]},${b.rest[1]}" data-restname="${esc(e.name)}" data-restex="${exId}">Start rest</button>`:""}${canAdd&&state.db?`<button class="btn" data-add="${exId}" data-unit="${b.unit}">+ Add a set</button>`:""}</span></div>
+        <div class="logfoot"><span class="lastline">${lastLine(v)}</span><span style="display:flex;gap:8px;flex-wrap:wrap">${restingHere?`<button class="btn resting" data-reststop="${exId}" aria-label="Rest in progress: tap to end it">${restLive}</button>`:b.rest?`<button class="btn" data-rest="${b.rest[0]},${b.rest[1]}" data-restname="${esc(e.name)}" data-restex="${exId}">Start rest</button>`:""}${canAdd&&state.db?`<button class="btn" data-add="${exId}" data-unit="${b.unit}">+ Add a set</button>`:""}</span></div>
       </div>
       ${restLog}
       <label class="exnotes" style="display:block;margin-top:12px"><span class="lbl">Notes on this exercise</span><textarea id="exnote-${exId}" data-exnote="${exId}" aria-label="Notes on ${esc(e.name)}" placeholder="How it went, form, setup, what to change next time, etc.">${esc(entry.notes??"")}</textarea></label>
@@ -1154,25 +1235,29 @@ function weekStrip(){
     <div class="legend"><span style="--c:var(--accent)">lifting</span><span style="--c:var(--blue)">cardio</span><span style="--c:var(--green)">recovery</span><span style="--c:var(--green);">● logged</span></div>`;
 }
 
-/* today's set count: warm-up vs work sets per exercise, in order */
+/* today's set count: warm-up vs work sets per exercise, in the selected order */
 function setCount(k){
-  const rows=PLAN[k].blocks.map((b,i)=>{const e=EX[b.ex];const wu=warmups(b,i,k);
+  const on=orderOn(k),items=dayItems(k),pairs=on&&items.some(x=>x.pair);
+  const rows=items.map(x=>{const b=x.b,i=x.i,e=EX[b.ex];const wu=warmups(b,i,k);
     const work=doseTxt(b);
-    return {name:(b.label?b.label+": "+e.name+" or an alternative":e.name)+(b.optional?" (optional)":""),wu:wu.length,wuTxt:wu.length?wu.map(w=>w[0]+"% × "+w[1]).join(", "):"none",work,ws:b.unit==="min"?0:b.sets,wsHi:b.unit==="min"?0:maxSets(b),opt:b.optional}});
+    return {name:(b.label?b.label+": "+e.name+" or an alternative":e.name)+(b.optional?" (optional)":""),wu:wu.length,wuTxt:wu.length?wu.map(w=>w[0]+"% × "+w[1]).join(", "):"none",work,ws:b.unit==="min"?0:b.sets,wsHi:b.unit==="min"?0:maxSets(b),opt:b.optional,x}});
   const live=rows.filter(r=>!r.opt),tw=live.reduce((a,r)=>a+r.wu,0),tk=live.reduce((a,r)=>a+r.ws,0),tkHi=live.reduce((a,r)=>a+r.wsHi,0);
   const scK="setcount",scClosed=state.collapsed.has(scK);
+  /* a pair's last row is followed by its sets in the order they're done */
+  const seqRow=r=>r.x.pair&&r.x.pos===1?`<tr class="seqrow"><td></td><td colspan="3">${seqHTML(pairSeq(k,items.filter(y=>y.step===r.x.step)))}</td></tr>`:"";
   return `<section class="panel setcount${scClosed?" closed":""}"><button class="tog" data-tog="${scK}" aria-expanded="${!scClosed}" aria-controls="scbody"><span class="chev" aria-hidden="true"></span><h3>Today's set count</h3>${scClosed?`<span class="muted" style="font-size:.85rem">${tw} light · ${rangeTxt(tk,tkHi)} hard</span>`:""}</button>
-   <div class="scbody" id="scbody"><p class="muted" style="margin:4px 0 10px">Order: 5 minutes of easy cardio, then each exercise in turn: its ${term("tags","warm-up sets")} (light) followed by its work sets (hard, taken to ${term("failure","failure")}).${srcHTML([["Kindle p. 147","wu5"],["warm-up, p. 153","wubody"],["1–3 per exercise, p. 147","wusets"],["to failure, p. 167","tofail"]])}</p>
-   <div class="logwrap"><table class="log sc"><thead><tr><th>Exercise</th><th>Warm-up sets</th><th>Work sets</th></tr></thead><tbody>
-   ${rows.map(r=>`<tr${r.opt?' class="optrow"':""}><td>${esc(r.name)}</td><td><b class="num">${r.wu}</b> <span class="muted">${esc(r.wuTxt)}</span></td><td><b class="num">${r.ws?rangeTxt(r.ws,r.wsHi):"–"}</b> <span class="muted">${esc(r.work)}</span></td></tr>`).join("")}
-   </tbody><tfoot><tr><th>Total</th><th class="num">${tw} light</th><th class="num">${rangeTxt(tk,tkHi)} hard</th></tr></tfoot></table></div>
+   <div class="scbody" id="scbody"><p class="muted" style="margin:4px 0 10px">${pairs?`Order: 5 minutes of easy cardio, then the session order. A single exercise runs as straight sets: its ${term("tags","warm-up sets")} (light), then its work sets (hard, taken to ${term("failure","failure")}). A pair warms up both lifts, then alternates their work sets, each lift on its own rest clock.${srcHTML([["Kindle p. 147","wu5"],["warm-up, p. 153","wubody"],["1–3 per exercise, p. 147","wusets"],["to failure, p. 167","tofail"]])}<span class="src"> ·</span>${srcHTML(galpinSrc)}`:`Order: 5 minutes of easy cardio, then each exercise in turn: its ${term("tags","warm-up sets")} (light) followed by its work sets (hard, taken to ${term("failure","failure")}).${srcHTML([["Kindle p. 147","wu5"],["warm-up, p. 153","wubody"],["1–3 per exercise, p. 147","wusets"],["to failure, p. 167","tofail"]])}`}</p>
+   <div class="logwrap"><table class="log sc"><thead><tr>${on?"<th>Step</th>":""}<th>Exercise</th><th>Warm-up sets</th><th>Work sets</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr${r.opt?' class="optrow"':""}>${on?`<td class="ol">${r.x.lab}</td>`:""}<td>${esc(r.name)}</td><td><b class="num">${r.wu}</b> <span class="muted">${esc(r.wuTxt)}</span></td><td><b class="num">${r.ws?rangeTxt(r.ws,r.wsHi):"–"}</b> <span class="muted">${esc(r.work)}</span></td></tr>${on?seqRow(r):""}`).join("")}
+   </tbody><tfoot><tr>${on?"<th></th>":""}<th>Total</th><th class="num">${tw} light</th><th class="num">${rangeTxt(tk,tkHi)} hard</th></tr></tfoot></table></div>
    <p class="src" style="margin-top:6px">Book: 2–3 warm-up sets before the first exercise (${S2("Kindle p. 149","wufirst")}); the third only when work sets are heavy (${S2("p. 154","wuheavy")}). One light set before each later exercise is the low end of the book's 1–3 per exercise (${S2("p. 147","wusets")}). Work sets: 2–3 per exercise, a load that fails at 6–10 reps on a compound exercise or 8–15 on an isolation exercise, and 3–5 minutes of rest after compound sets or 90 seconds to 3 minutes after isolation sets.${srcHTML([["Kindle p. 148","setsperex"],["reps, p. 148","reprange"],["rest, p. 148","restsum"]])}</p></div></section>`;
 }
 /* ---------- voice-mode session: a prompt to paste into a voice assistant, and an importer for its report ---------- */
 function voiceSetsTxt(sets,u){return (sets||[]).filter(Boolean).map(x=>x.sec!=null&&x.sec!==""?x.sec+" s":x.min!=null&&x.min!==""?x.min+" min":x.rounds!=null&&x.rounds!==""?x.rounds+" rounds":(x.load!=null&&x.load!==""?x.load+" "+u+" × ":"")+repTxt(x)+(x.rir!=null&&x.rir!==""?" (RIR "+x.rir+")":"")+(x.rom?" (short ROM)":"")+(x.note?" ["+x.note+"]":"")).filter(t=>t&&t.trim()&&t.trim()!=="×").join(", ")}
-function voiceBlock(b,bi,k,n){
+function voiceBlock(b,bi,k,n,pt){
   const id=pickEx(b,bi,k),u=state.unit,L=[];b=forEx(b,id);const e=EX[id],v=verdict(b,id);
   L.push(`${n}. ${e.name} [id: ${id}]${b.optional?" (optional)":""}`);
+  if(pt)L.push(`   Alternates with ${pt.lab}, ${pt.name}: both warm-ups first, then one work set of each in turn.`);
   if(b.alt)L.push(`   Allowed swap: ${[b.ex,...b.alt].filter(x=>x!==id).map(x=>EX[x].name+" [id: "+x+"]").join(", ")}`);
   const wu=warmups(b,bi,k);
   const T=v.load;
@@ -1182,7 +1267,7 @@ function voiceBlock(b,bi,k,n){
   if(b.unit==="reps"&&BWX.has(id))L.push(`   Bodyweight lift: don't ask for a load. Record added weight only if I mention a belt (+) or an assisted machine (−).`);
   if(wu.length)L.push(`   Warm-up sets, ${wu.length} (light, not counted, 60–120 s rest between): ${wu.map(([p,r],j)=>`W${j+1} ${p}% × ${r}`+(T!=null?" = "+(e.bar?barTxt(T*p/100):roundTo(T*p/100,inc())+" "+u):"")).join("; ")}${T==null?". No work load yet: ask me for today's work load before the first warm-up, then work these out":""}`);
   L.push(`   ${b.unit==="sec"?"Holds":b.unit==="reps"?"Work sets":"Target"}: ${doseTxt(b).replace(" holds × "," × ")}${b.unit==="reps"?", each taken to failure":""}${T!=null&&b.unit==="reps"?" at "+(e.bar?barTxt(T):T+" "+u):""}`);
-  if(b.rest)L.push(`   Rest after each work set: ${b.rest[0]}–${b.rest[1]} s`);
+  if(b.rest)L.push(pt?`   Rest after each work set: ${b.rest[0]}–${b.rest[1]} s, from the end of this lift's set to the start of its next one. The ${pt.lab} set goes inside it, about 90 s after this one.`:`   Rest after each work set: ${b.rest[0]}–${b.rest[1]} s`);
   L.push(`   Last time: ${v.last?fmtDate(v.last.date)+": "+(voiceSetsTxt(v.last.entry.sets,u)||"no numbers"):"no record"}`);
   if(v.txt&&(v.last||b.unit==="reps"))L.push(`   Progression: ${v.txt}`);
   if(b.note)L.push(`   Note: ${b.note}`);
@@ -1192,12 +1277,20 @@ function voicePrompt(k){
   const p=PLAN[k],u=state.unit,date=state.date;
   let n=0;
   const lastNotes=Object.keys(state.sessions).filter(d=>d<date&&(state.sessions[d].day||dayFor(d))===k&&state.sessions[d].notes).sort().reverse().map(d=>({date:d,notes:state.sessions[d].notes}))[0]||null;
-  const main=p.blocks.map((b,i)=>voiceBlock(b,i,k,++n)).join("\n\n");
+  /* the selected order: steps lettered A, B…, the two lifts of a pair A1 and A2 */
+  const items=dayItems(k),on=orderOn(k),pairs=on&&items.some(x=>x.pair);
+  const main=on?items.map(x=>{const o=x.pair?items.find(y=>y.step===x.step&&y.pos!==x.pos):null;n++;
+    return voiceBlock(x.b,x.i,k,x.lab,o?{lab:o.lab,name:EX[pickEx(o.b,o.i,k)].name}:null)}).join("\n\n"):p.blocks.map((b,i)=>voiceBlock(b,i,k,++n)).join("\n\n");
   const extra=(p.extras||[]).map(x=>`${x.title}, if I have time: ${x.ex.map(id=>EX[id].name+" [id: "+id+"]").join(", ")}. The plan sets no sets or reps for it; log what I do.`).join("\n");
   const mob=p.mob?MOB_BLOCKS.map((b,i)=>voiceBlock(b,i,"MOB",++n)).join("\n\n"):"";
-  const b0=p.blocks[0],id0=pickEx(b0,0,k);
+  const f0=items[0]||{b:p.blocks[0],i:0},b0=f0.b,id0=pickEx(b0,f0.i,k);
   const exSet=b0.unit==="reps"?{load:185,reps:7,rir:2,start:"18:12:05",end:"18:12:40",rest_s:210}:b0.unit==="sec"?{sec:30,start:"18:12:05",end:"18:12:40"}:b0.unit==="rounds"?{rounds:8,hr:150,note:"rower"}:{min:30,hr:135,note:"3.1 mi"};
-  const exEntry={sets:[exSet]};if(b0.unit==="reps"&&warmups(b0,0,k).length)exEntry.warmups=[{load:75,reps:8}];
+  const exEntry={sets:[exSet]};if(b0.unit==="reps"&&warmups(b0,f0.i,k).length)exEntry.warmups=[{load:75,reps:8}];
+  const orderTxt=pairs?`## Order: as listed, with alternating pairs
+Go in the order below. A step with a letter alone (B, C…) runs as straight sets: its warm-ups, then every work set, before moving on. Two lifts with the same letter (A1 and A2) are an alternating pair: do both warm-ups first, then one work set of each in turn (A1 set 1, A2 set 1, A1 set 2, …). Expect the next set to be the other lift of the pair; if I start something else, ask which. Don't pair anything else or run circuits. Do exactly the listed number of work sets: never suggest an extra set. If I choose to do one anyway, log it. Never wrap up on your own: when a step ends, name what's left. Ask before I skip anything, mobility included. Drop optional items first when I'm short on time.`:`## Order: straight sets, every time
+Finish every set of one exercise (warm-ups, then work sets) before moving on, in the order below. Don't alternate exercises or run circuits. Do exactly the listed number of work sets: never suggest an extra set. If I choose to do one anyway, log it. Never wrap up on your own: when an exercise ends, name what's left. Ask before I skip anything, mobility included. The long rests on the big lifts are there for full recovery, and the same order every week keeps the numbers comparable. Optional items come last; drop them first when I'm short on time.`;
+  const pairTiming=pairs?`
+- In a pair, keep a separate rest clock for each lift. A lift's listed rest runs from the end of one of its work sets to the start of its next one, and the other lift's set goes inside it. When I say "done", tell me when to start the other lift (about 90 s after this set) and when this lift's rest minimum is up. When I ask "Rest?", give both clocks. If my reps or form drop, tell me to lengthen the gap.`:"";
   const dq=dayQuiz(k),example=JSON.stringify(Object.assign({type:"workout-voice-log",date,day:k,unit:u,start:"18:02",end:"19:01",ex:{[id0]:exEntry},notes:"left knee a bit stiff on squats"},dq.length?{quiz:[{id:dq[0].id,answer:dq[0].accept[0].toLowerCase(),correct:true}]}:{}));
   return `# Workout coach: ${p.wd} ${date}, ${p.title}
 
@@ -1214,8 +1307,7 @@ Remind me to start Oura strength tracking. Then read me the checklist: each exer
 - Machines with an unknown bar or carriage weight (Smith machine, some calf machines): log the plates per side as a note on the set and leave load out.
 - Weights are in ${u}.
 
-## Order: straight sets, every time
-Finish every set of one exercise (warm-ups, then work sets) before moving on, in the order below. Don't alternate exercises or run circuits. Do exactly the listed number of work sets: never suggest an extra set. If I choose to do one anyway, log it. Never wrap up on your own: when an exercise ends, name what's left. Ask before I skip anything, mobility included. The long rests on the big lifts are there for full recovery, and the same order every week keeps the numbers comparable. Optional items come last; drop them first when I'm short on time.
+${orderTxt}
 
 ## What I'll say
 - "Starting" when I begin a set.
@@ -1227,7 +1319,7 @@ Finish every set of one exercise (warm-ups, then work sets) before moving on, in
 ## Timing
 I want to get faster, but by cutting dead time, not rest. Rest minimums are part of the program.
 - Note the clock time each time I say "starting" or "done", if you can tell the time. Your clock can drift: any time I say out loud wins over yours. If you can't tell the time, say so once at the start, then log without times. Never invent a time or a rest length.
-- When I say "done", give the rest from the plan: 60–120 s after warm-ups, the listed range after work sets. Never shorten it. If I've gone past the rest maximum, tell me the next time I speak.
+- When I say "done", give the rest from the plan: 60–120 s after warm-ups, the listed range after work sets. Never shorten it. If I've gone past the rest maximum, tell me the next time I speak.${pairTiming}
 - Keep an eye on the gap between finishing one exercise and starting the next. That's where I lose time.
 - Time budget: ${p.time}. ${p.intro}
 
@@ -1249,14 +1341,15 @@ ${lastNotes.notes}`:""}
 
 ${example}
 
-Fields: lifts use load, reps, rir, rom (1 when the range of motion got shorter in that set, left out otherwise), and note when needed (plates per side on machines of unknown weight); one-side lifts add l and r (left and right reps) only when the sides differ; holds use sec (per side when the plan says per side); cardio uses min or rounds, plus hr and note. Any exercise can also take notes: free text about that exercise as a whole. Times are 24-hour local time. rest_s is seconds from the end of the previous set to the start of this one.${dayQuiz(k).length?" quiz lists every question you asked: its id, my answer as I said it, and correct as true or false.":""}
+Fields: lifts use load, reps, rir, rom (1 when the range of motion got shorter in that set, left out otherwise), and note when needed (plates per side on machines of unknown weight); one-side lifts add l and r (left and right reps) only when the sides differ; holds use sec (per side when the plan says per side); cardio uses min or rounds, plus hr and note. Any exercise can also take notes: free text about that exercise as a whole. Times are 24-hour local time. rest_s is seconds from the end of the previous set to the start of this one.${pairs?" In a pair, the previous set is that lift's own, not the other lift's.":""}${dayQuiz(k).length?" quiz lists every question you asked: its id, my answer as I said it, and correct as true or false.":""}
 `;
 }
-function voicePanel(k){
-  return `<section class="panel voice"><div class="vtop"><div><h3>Voice session</h3><p class="muted">Paste into a new ChatGPT chat, send it, then switch to voice. It coaches set by set, keeps last week's numbers and the rest times, and ends with a report.</p></div>
+function voicePanel(k){const K="voice-"+k,closed=state.collapsed.has(K);
+  return `<section class="panel voice setcount${closed?" closed":""}"><button class="tog" data-tog="${K}" aria-expanded="${!closed}" aria-controls="vbody-${k}"><span class="chev" aria-hidden="true"></span><h3>Voice session</h3></button>
+   <div class="scbody" id="vbody-${k}"><div class="vtop"><div><p class="muted">Paste into a new ChatGPT chat, send it, then switch to voice. It coaches set by set, keeps last week's numbers and the rest times, and ends with a report.</p></div>
    <div class="vbtns"><button type="button" class="btn primary" data-voice="copy">Copy prompt</button><button type="button" class="btn primary" data-voice="download">Download prompt</button></div></div>
    <details class="vmore"><summary>Preview the prompt</summary><textarea id="vprompt" readonly rows="10">${esc(voicePrompt(k))}</textarea></details>
-   <details class="vmore"><summary>Import the session report</summary><p class="muted" style="margin:6px 0">Paste the report (or just its JSON). Exercises in it replace what's logged for that date.</p><textarea id="vreport" rows="5" placeholder='{"type":"workout-voice-log", …}'></textarea><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-voice="import">Import</button><span class="muted" id="vmsg">${esc(state.voiceMsg||"")}</span></div></details></section>`;
+   <details class="vmore"><summary>Import the session report</summary><p class="muted" style="margin:6px 0">Paste the report (or just its JSON). Exercises in it replace what's logged for that date.</p><textarea id="vreport" rows="5" placeholder='{"type":"workout-voice-log", …}'></textarea><div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-voice="import">Import</button><span class="muted" id="vmsg">${esc(state.voiceMsg||"")}</span></div></details></div></section>`;
 }
 function importReport(txt){
   let r;try{const a=txt.indexOf("{"),z=txt.lastIndexOf("}");r=JSON.parse(txt.slice(a,z+1))}catch(e){return "Couldn't read that. Paste the JSON block from the report."}
@@ -1301,6 +1394,24 @@ function dayNav(k){
 function extrasHTML(p){return (p.extras||[]).map(x=>`<section class="panel"><h3>${esc(x.title)}</h3><p class="muted" style="margin:6px 0 0">${esc(x.text)}${srcHTML(x.src)}</p>
   <div class="tags" style="margin-top:10px">${x.ex.map(id=>`<a class="tag ex" href="#ex-${id}">${esc(EX[id].name)} →</a>`).join("")}</div>
   ${x.v?`<div class="vids" style="margin-top:10px"><a class="vid" href="${esc(x.v.url)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(x.v.label)}</span><span class="t">${x.v.t}</span></a></div>`:""}</section>`).join("")}
+/* ---------- the day as a whole: how long the workout took (durMin, in minutes) and notes on it (notes), both on the session document ---------- */
+const durTxt=m=>{m=Math.round(num(m)||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} h ${r} min`:h?`${h} h`:`${r} min`};
+function daySummaryHTML(d){const m=num(d.durMin),h=m!=null&&m>=60?Math.floor(m/60):"",r=m!=null?m%60:"";
+  return `<section class="panel daysum" id="daysum" aria-labelledby="daysum-h"><h3 id="daysum-h">Workout notes</h3>
+   <div class="durrow" role="group" aria-labelledby="dur-l"><span class="lbl" id="dur-l">Duration</span>
+     <label><input id="durh" inputmode="numeric" value="${esc(h)}" placeholder="0" aria-label="Hours"> h</label>
+     <label><input id="durm" inputmode="numeric" value="${esc(r)}" placeholder="0" aria-label="Minutes"> min</label>
+     <span class="muted" id="durtxt">${m!=null?"= "+esc(durTxt(m)):""}</span></div>
+   <label class="daynote"><span class="lbl">Notes on the whole session</span><textarea id="notes" placeholder="How the workout went overall: energy, pain or fatigue, substitutions, what to change next time">${esc(d.notes??"")}</textarea></label>
+   <p class="muted" style="margin:6px 0 0;font-size:.82rem">Saved with this day's log. <a href="#history" data-goto="history">History</a> lists each day's duration and notes.</p></section>`}
+document.addEventListener("input",ev=>{const el=ev.target;if(el.id!=="durh"&&el.id!=="durm")return;
+  const v=id=>{const x=($("#"+id)?.value||"").trim();return x===""?null:Math.max(0,Math.round(+x))};
+  const h=v("durh"),m=v("durm"),d=ensureDoc();
+  if((h!=null&&isNaN(h))||(m!=null&&isNaN(m))){setStatus("Duration: enter whole hours and minutes, like 1 h 12 min.",true);return}
+  if(h==null&&m==null)delete d.durMin;else d.durMin=(h||0)*60+(m||0);
+  const t=$("#durtxt");if(t)t.textContent=d.durMin!=null?"= "+durTxt(d.durMin):"";queueSave()});
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-scrollto]");if(!t)return;
+  const n=document.getElementById(t.dataset.scrollto);if(n){n.scrollIntoView({block:"start",behavior:"smooth"});const f=n.querySelector("input,textarea");if(f)f.focus({preventScroll:true})}});
 function renderToday(){
   const k=state.doc?.day||dayFor(state.date), p=PLAN[k];
   const dayNotes=state.doc||{};
@@ -1308,40 +1419,46 @@ function renderToday(){
    ${dayNav(k)}
    <p class="qlink">${qlinkHtml()}</p>
    <div class="dayhead"><div><div class="lbl">${esc(fmtDate(state.date))} · ${k}</div><h2>${esc(p.wd)}: ${esc(p.title)}</h2><p>${esc(p.intro)}${srcHTML(p.src)} Allow ${esc(p.time)}.${srcHTML(p.tsrc)} <a href="${sitePage("My/Exercise/Body/Plan/"+PLANPAGE[k])}" target="_blank" rel="noopener">This day in the garden</a></p>${p.kind==="lift"?`<p class="rule">Book: two exercises per muscle group, one compound and one isolation, with a third compound only when needed, and three or four muscle groups per workout. Huberman's videos show several options for each slot; pick one per slot from its menu, not all of them.${srcHTML([["Kindle p. 160","exper"],["third compound, p. 147","thirdc"],["three or four groups, p. 159","groups34"]])}</p>`:""}</div>
-   <div class="controls"><label class="lbl" for="dayover">Plan</label><select id="dayover">${DAY_ORDER.map(d=>`<option value="${d}" ${d===k?"selected":""}>${d} · ${PLAN[d].title}</option>`).join("")}</select></div></div>
+   <div class="controls"><label class="lbl" for="dayover">Plan</label><select id="dayover">${DAY_ORDER.map(d=>`<option value="${d}" ${d===k?"selected":""}>${d} · ${PLAN[d].title}</option>`).join("")}</select>
+     <button type="button" class="btn" data-scrollto="daysum">${num(dayNotes.durMin)!=null?`Took ${esc(durTxt(dayNotes.durMin))} · notes ↓`:"Duration and notes ↓"}</button></div></div>
    ${k==="D6"?ivPanel():""}
    ${voicePanel(k)}
    ${DAYVID[k]?dayVideoPanel(k):""}
+   ${p.kind==="lift"?orderToggle(k):""}
+   ${orderOn(k)?orderPanel(k):""}
    ${p.kind==="lift"?setCount(k):""}
-   ${sessionList(p.blocks,k)}
+   ${orderOn(k)?orderList(k):sessionList(p.blocks,k)}
    ${extrasHTML(p)}
    ${extraLogged(p,k)}
    ${p.mob?`<div class="panel"><h3>Then the mobility circuit</h3><p class="muted" style="margin:6px 0 0">About ten minutes, logged on the <a href="#mobility" data-goto="mobility">Mobility circuit</a> tab for the same date.</p></div>`:""}
+   ${daySummaryHTML(dayNotes)}
    <div class="daynotes">
      <label><span class="lbl">Steps today</span><input id="steps" inputmode="numeric" value="${esc(dayNotes.steps??"")}" placeholder="toward ~7,000"></label>
      <label><span class="lbl">Sleep last night (h)</span><input id="sleep" inputmode="decimal" value="${esc(dayNotes.sleep??"")}"></label>
      <label><span class="lbl">Bodyweight (${state.unit})</span><input id="bw" inputmode="decimal" value="${esc(dayNotes.bw??"")}" placeholder="${esc(bwFor()??"")}"></label>
-   </div>
-   <label style="display:block;margin-top:12px"><span class="lbl">Notes: pain, fatigue, substitutions, etc.</span><textarea id="notes" placeholder="Anything worth remembering about this session: how it felt, what changed, reminders for next time">${esc(dayNotes.notes??"")}</textarea></label>`;
+   </div>`;
   $("#view").innerHTML=html;
   if(k==="D6")ivPaint();
 }
 /* ---------- focus: today's session one exercise at a time; swipe or the arrows for the previous and next.
    It renders the same exercise card as Session, so logging, Start, Done and rests are shared and stay in sync. ---------- */
 let focusCk=null;try{focusCk=localStorage.getItem("wk.focus")}catch(e){}
-function focusItems(){const k=state.doc?.day||dayFor(state.date);return {k,items:PLAN[k].blocks.map((b,i)=>({b,i,ck:k+":"+i}))}}
-function focusIndex(items){let i=items.findIndex(x=>x.ck===focusCk);
-  if(i<0){const a=state.doc&&state.doc.active;if(a)i=items.findIndex(x=>pickEx(x.b,x.i,x.ck.split(":")[0])===a.ex)}
-  if(i<0)i=items.findIndex(x=>{const e=entryFor(pickEx(x.b,x.i,x.ck.split(":")[0]));return !(e&&e.done===true)});
+/* one page per step of the selected order: an alternating pair shows both its exercises */
+function focusItems(){const k=state.doc?.day||dayFor(state.date),it=dayItems(k);
+  return {k,items:daySeq(k).map((g,s)=>{const xs=it.filter(x=>x.step===s);return {xs,ck:xs[0].ck,cks:xs.map(x=>x.ck)}})}}
+const focusIds=(x,k)=>x.xs.map(y=>pickEx(y.b,y.i,k));
+function focusIndex(items){const k=state.doc?.day||dayFor(state.date);let i=items.findIndex(x=>x.cks.includes(focusCk));
+  if(i<0){const a=state.doc&&state.doc.active;if(a)i=items.findIndex(x=>focusIds(x,k).includes(a.ex))}
+  if(i<0)i=items.findIndex(x=>focusIds(x,k).some(id=>{const e=entryFor(id);return !(e&&e.done===true)}));
   return i<0?0:i}
 /* entering Focus lands on the exercise in progress, if any */
-function focusSync(){const a=state.doc&&state.doc.active;if(!a)return;const {items}=focusItems();const x=items.find(y=>pickEx(y.b,y.i,y.ck.split(":")[0])===a.ex);if(x)focusCk=x.ck}
-function focusCurEx(){const {items}=focusItems(),x=items[focusIndex(items)];return x?pickEx(x.b,x.i,x.ck.split(":")[0]):null}
+function focusSync(){const a=state.doc&&state.doc.active;if(!a)return;const {k,items}=focusItems();const x=items.find(y=>focusIds(y,k).includes(a.ex));if(x)focusCk=x.ck}
+function focusCurEx(){const {k,items}=focusItems(),x=items[focusIndex(items)];return x?focusIds(x,k)[0]:null}
 function renderFocus(){
   const {k,items}=focusItems(),p=PLAN[k],i=focusIndex(items),x=items[i];focusCk=x.ck;
-  const had=state.collapsed.has(x.ck);state.collapsed.delete(x.ck);
-  let sh;try{sh=sheet(x.b,x.i,k)}finally{if(had)state.collapsed.add(x.ck)}
-  const nm=j=>{const y=items[j];return y?EX[pickEx(y.b,y.i,k)].name:""};
+  const had=x.cks.filter(c=>state.collapsed.has(c));x.cks.forEach(c=>state.collapsed.delete(c));
+  let sh;try{sh=(x.xs.length>1?orderHead(k,x.xs):"")+x.xs.map(y=>sheet(y.b,y.i,k)).join("")}finally{had.forEach(c=>state.collapsed.add(c))}
+  const nm=j=>{const y=items[j];return y?focusIds(y,k).map(id=>EX[id].name).join(" ⇄ "):""};
   const nav=`<div class="fnav"><button type="button" class="btn" data-fgo="-1" ${i?"":"disabled"} aria-label="Previous exercise${i?": "+esc(nm(i-1)):""}">‹ ${esc(nm(i-1))}</button>
     <span class="fpos"><span class="lbl">${esc(p.wd)} · ${esc(p.title)}</span><b class="num">${i+1} / ${items.length}</b></span>
     <button type="button" class="btn" data-fgo="1" ${i<items.length-1?"":"disabled"} aria-label="Next exercise${i<items.length-1?": "+esc(nm(i+1)):""}">${esc(nm(i+1))} ›</button></div>`;
@@ -1384,7 +1501,14 @@ function renderHistory(){
     return `<div class="card"><h3>${esc(EX[id].name)}</h3>${spark(rows.map(r=>r.e))}
       <div class="lbl">best set · ${term("e1rm","est. 1RM")}</div><ol>${rows.slice(-6).reverse().map(r=>`<li>${fmtDate(r.d)} · ${esc(r.best.load??"BW")}×${esc(r.best.reps)} · ${Math.round(r.e)||"–"}</li>`).join("")}</ol></div>`}).join("");
   const cardio=dates.map(d=>{const ex=state.sessions[d].ex||{};return Object.keys(ex).filter(id=>EX[id]?.kind==="cardio").map(id=>{const s=ex[id].sets?.[0]||{};return `<li>${fmtDate(d)} · ${esc(EX[id].name)} · ${esc(s.min??s.rounds??"")}${s.min?" min":s.rounds?" rds":""}${s.hr?" · "+esc(s.hr)+" bpm":""}</li>`}).join("")}).join("");
-  $("#view").innerHTML=`<div class="dayhead"><div><h2>History</h2><p>${term("e1rm","Estimated one-rep max")} uses the Epley formula on each session's best set; it is a trend line, not a test.</p></div></div>
+  /* each day: plan day, duration and notes on the whole session, and what was logged; sessions from before these fields show what they have */
+  const days=dates.slice().reverse().map(d=>{const s=state.sessions[d]||{},k=s.day||dayFor(d),ex=s.ex||{};
+    const ids=Object.keys(ex).filter(id=>EX[id]&&workSets(ex[id]).length),n=ids.reduce((a,id)=>a+workSets(ex[id]).length,0),dur=num(s.durMin),nt=String(s.notes??"").trim();
+    if(!ids.length&&dur==null&&!nt)return "";
+    return `<li><div class="dlh"><button type="button" class="dlopen" data-open="${d}">${esc(fmtDate(d))} · ${esc(PLAN[k]?.title||k)}</button>${dur!=null?`<span class="num dldur">${esc(durTxt(dur))}</span>`:""}${ids.length?`<span class="muted">${ids.length} exercise${ids.length===1?"":"s"} · ${n} set${n===1?"":"s"}</span>`:""}</div>${nt?`<p class="dln">${esc(nt)}</p>`:""}</li>`}).join("");
+  $("#view").innerHTML=`<div class="dayhead"><div><h2>History</h2></div></div>
+    ${days?`<section class="panel"><h3>Sessions</h3><p class="muted" style="margin:4px 0 0;font-size:.86rem">Each day's duration and notes from Workout notes on the Session tab. Open a day to see or edit its log.</p><ol class="daylog">${days}</ol></section>`:""}
+    <div class="dayhead"><div><h3>Lifts</h3><p>${term("e1rm","Estimated one-rep max")} uses the Epley formula on each session's best set; it is a trend line, not a test.</p></div></div>
     <div class="hist">${cards||`<div class="empty">No lifting logged yet.</div>`}${cardio?`<div class="card"><h3>Cardio</h3><ol>${cardio}</ol></div>`:""}</div>`;
 }
 
@@ -1817,10 +1941,11 @@ function dayVideoPanel(k){
   const list=V.ch.map((x,j)=>{const inPlan=x.ex.some(id=>planned.has(id));
     return `<li><button type="button" class="dvch${j===i?" on":""}" data-dv="${k}" data-ci="${j}" aria-current="${j===i}"><span class="num">${ts(x.s)}</span><span>${esc(x.t)}</span>${x.talk?`<span class="tag" title="Discussed, not demonstrated">talk</span>`:""}${inPlan?`<span class="tag plan" title="In today's plan">in plan</span>`:""}</button></li>`}).join("");
   const tr=c.tr.map(([s,t])=>`<li><button type="button" class="trl" data-seek="${s-c.s}"><span class="num">${ts(s)}</span></button><span>${t}</span></li>`).join("");
-  return `<section class="panel dayvid" id="dayvid-${k}" data-day="${k}" data-ci="${i}">
-    <div class="dvtop"><div><div class="lbl">Huberman's ${V.day} video · ${V.ch.length} chapters · each chapter opens on YouTube</div><h3>${esc(V.title)}</h3></div>
+  const K="vid-"+k,closed=state.collapsed.has(K);
+  return `<section class="panel dayvid setcount${closed?" closed":""}" id="dayvid-${k}" data-day="${k}" data-ci="${i}">
+    <div class="dvtop"><button class="tog" data-tog="${K}" aria-expanded="${!closed}" aria-controls="dvbody-${k}"><span class="chev" aria-hidden="true"></span><span><span class="lbl" style="display:block">Huberman's ${V.day} video · ${V.ch.length} chapters · each chapter opens on YouTube</span><h3>${esc(V.title)}</h3></span></button>
     <a class="btn" href="#exercises">All exercises</a></div>
-    <div class="dvgrid"><div class="dvmain">
+    <div class="dvgrid scbody" id="dvbody-${k}"><div class="dvmain">
       ${wkChapter(c)}
       <div class="cliphead"><b>${esc(c.t)}</b><span class="num muted">${ts(c.s)}–${ts(c.e)}</span></div>
       ${c.talk?`<p class="talk">Discussed only: the video doesn't demonstrate this exercise.</p>`:""}
@@ -2109,7 +2234,8 @@ async function connect(){
     const ql=document.getElementById("qlink");if(ql)ql.outerHTML=qlinkHtml()},()=>{});
   db.collection("quiznotes").onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{o[d.id]=d.data()});qnPending.forEach(k=>{if(state.qnotes&&state.qnotes[k])o[k]=state.qnotes[k]});state.qnotes=o;
     if((state.view==="quiz"||state.view==="muscles")&&!editingNow())render()},()=>{});
-  db.doc("settings/main").onSnapshot(s=>{const v=s.exists?s.data():null;if(!v)return;
+  db.doc("settings/main").onSnapshot(s=>{const v=s.exists?s.data():null;state.settingsSeen=!!v;if(!v)return;
+    if(!orderPending)state.order=v.order&&typeof v.order==="object"?v.order:{};
     if(v.unit&&v.unit!==state.unit){state.unit=v.unit;$("#unit").value=v.unit}
     state.planStart=v.planStart||null;if(v.srsNew)state.srsNew=+v.srsNew;
     if(v.birthYear){const t=new Date(),m=v.birthMonth||1;
@@ -2165,7 +2291,8 @@ document.addEventListener("click",ev=>{
     if(e.done&&d.active&&d.active.ex===id){d.active=null} // the rest keeps running: it ends when the next exercise starts or on End
     if(e.done)state.collapsed.add(k);else state.collapsed.delete(k);saveCollapsed();queueSave();render();return}
   if(t.dataset.active){const d=ensureDoc(),id=t.dataset.active,on=t.getAttribute("aria-pressed")!=="true";
-    if(on&&rest&&rest.ex!==id)stopRest(); // starting the next exercise ends the previous one's rest and logs it
+    /* starting the next exercise ends and logs the other exercises' rests, except the one it alternates with */
+    if(on){const keep=partnerOf(id);endRests([...rests.values()].filter(r=>r.ex!==id&&!(keep&&r.ex===keep)).map(r=>r.key),true)}
     if(on){const [lo,hi]=(t.dataset.arest||"").split(",").map(Number);d.active={ex:id,name:t.dataset.restname||EX[id].name,lo:lo||null,hi:hi||null,at:new Date().toISOString()};
       const e=d.ex[id]||(d.ex[id]={sets:[]});if(!e.startedAt)e.startedAt=d.active.at;state.collapsed.delete(t.dataset.ck);saveCollapsed()}
     else d.active=null;
@@ -2185,11 +2312,16 @@ document.addEventListener("click",ev=>{
     const want=Math.max(e.sets.length,(document.querySelectorAll(`input[data-ex="${id}"][data-f="${t.dataset.unit==="sec"?"sec":"reps"}"]`).length))+1;
     while(e.sets.length<want)e.sets.push({});queueSave();render();}
 });
-/* rest timer: one at a time, in a bar floating at the bottom of the screen.
-   Every rest is saved: the running one as restNow on the session document (so a refresh picks it up),
-   and each finished one in ex[id].rests as {start,end,sec,lo,hi}. */
-let rest=null;
-const REST_STALE=60*60*1000;
+/* rest timers: one per exercise, so each lift of an alternating pair keeps its own clock. The running ones share a bar
+   floating at the bottom of the screen. Every rest is saved: running ones in restsNow on the session document, keyed by
+   exercise (so a refresh picks them up), and each finished one in ex[id].rests as {start,end,sec,lo,hi}.
+   Sessions logged before this kept their one running rest as restNow; it's picked up the same way. */
+const rests=new Map(); // key (exercise id, or "name:" + name) -> {key,t0,lo,hi,name,ex,date,min,osc,pitch}
+const restsEnded=new Set(); // key@start of rests ended here, so a snapshot that predates the end can't restart one
+let restIv=null;
+const REST_STALE=60*60*1000,PAIR_GAP=90;
+const restKey=(ex,name)=>ex||"name:"+name;
+const restRec=r=>({ex:r.ex,name:r.name,lo:r.lo,hi:r.hi,start:new Date(r.t0).toISOString(),date:r.date});
 function fmtClock(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}
 /* edit the session document for a date: the open one through the normal save, another one directly */
 function editSession(date,fn){
@@ -2198,79 +2330,120 @@ function editSession(date,fn){
   fn(d);d.updatedAt=new Date().toISOString();d.updatedBy="page";state.sessions[date]=d;
   state.db.doc("sessions/"+date).set(JSON.parse(JSON.stringify(d))).catch(()=>{});
 }
-function lsRest(v){try{v?localStorage.setItem("wk.restNow",JSON.stringify(v)):localStorage.removeItem("wk.restNow")}catch(e){}}
+/* the session document's restsNow mirrors the rests running for its date */
+function putRests(d,date){delete d.restNow;const o={};rests.forEach(r=>{if(r.date===date)o[r.key]=restRec(r)});
+  if(Object.keys(o).length)d.restsNow=o;else delete d.restsNow}
+function lsRests(){try{const o={};rests.forEach(r=>{o[r.key]=restRec(r)});
+  if(Object.keys(o).length)localStorage.setItem("wk.restsNow",JSON.stringify(o));else localStorage.removeItem("wk.restsNow");localStorage.removeItem("wk.restNow")}catch(e){}}
+/* the second lift of a pair chimes lower, so the two clocks sound different */
+function restPitch(ex){const k=state.doc?.day||dayFor(state.date),x=ex&&orderOn(k)&&dayItems(k).find(y=>y.pair&&pickEx(y.b,y.i,k)===ex);return x&&x.pos===1?587:784}
 function startRest(lo,hi,name,ex,opts){
-  opts=opts||{};
-  if(!opts.resume)stopRest();
-  const bar=$("#restbar"),scale=hi*1.25;
+  opts=opts||{};ex=ex||null;const key=restKey(ex,name);
+  /* a new rest ends this exercise's last one, and any other exercise's except the lift it alternates with */
+  if(!opts.resume){const keep=ex&&partnerOf(ex);endRests([...rests.values()].filter(r=>!(keep&&r.ex===keep)).map(r=>r.key),true)}
   const t0=opts.t0||Date.now(),date=opts.date||state.date;
-  rest={t0,lo,hi,name,ex:ex||null,date,last:"",min:Math.floor((Date.now()-t0)/60000)};
-  const rec={ex:rest.ex,name,lo,hi,start:new Date(t0).toISOString(),date};
-  lsRest(rec);
-  if(!opts.resume)editSession(date,d=>{d.restNow=rec;
-    if(rest.ex&&!(d.ex[rest.ex]&&d.ex[rest.ex].done===true)&&(!d.active||d.active.ex!==rest.ex)){d.active={ex:rest.ex,name,lo,hi,at:rec.start}}});
+  const r={key,t0,lo,hi,name,ex,date,min:Math.floor((Date.now()-t0)/60000),osc:null,pitch:restPitch(ex)};
+  rests.set(key,r);lsRests();
+  if(!opts.resume)editSession(date,d=>{putRests(d,date);
+    if(ex&&!(d.ex[ex]&&d.ex[ex].done===true)&&(!d.active||d.active.ex!==ex)){d.active={ex,name,lo,hi,at:new Date(t0).toISOString()}}});
   /* the tap that starts the rest also unlocks sound; the screen stays awake so the minute chimes keep playing */
   ivAudio();ivLock(true);
   /* pre-schedule the minute chimes on the audio clock, which keeps running when the tab is in the background (timers don't) */
-  {const ac=IV.ac;if(ac){if(ac.state==="running")restSched();else ac.resume().then(restSched).catch(()=>{})}}
-  $("#rb-lo").style.left=(lo/scale*100)+"%";$("#rb-hi").style.left=(hi/scale*100)+"%";
-  const tick=()=>{if(!rest)return;const s=(Date.now()-rest.t0)/1000;
-    $("#rb-time").textContent=fmtClock(s);document.querySelectorAll("[data-restlive]").forEach(n=>{n.textContent=fmtClock(s)});$("#rb-fill").style.width=Math.min(100,s/scale*100)+"%";
-    const st=s<lo?"early":s<=hi?"ready":"late";
-    const txt=st==="early"?`ready at ${fmtClock(lo)} (target ${fmtClock(lo)}–${fmtClock(hi)})`:st==="ready"?"in the range: next set when you feel ready":`past ${fmtClock(hi)}: start the set`;
-    const m=Math.floor(s/60);if(m>rest.min){rest.min=m;restChime(m,!rest.osc)}
-    bar.dataset.s=st;if(rest.last!==st){$("#rb-state").textContent=txt;rest.last=st}
-    else if(st==="early")$("#rb-state").textContent=txt;};
-  tick();rest.iv=setInterval(tick,1000);
+  {const ac=IV.ac;if(ac){if(ac.state==="running")restSched(r);else ac.resume().then(()=>{if(rests.get(key)===r)restSched(r)}).catch(()=>{})}}
+  if(!restIv)restIv=setInterval(restTick,1000);
   if(!opts.resume)render();else paintBar();
 }
-function stopRest(){
-  if(rest){const r=rest;clearInterval(r.iv);restUnsched();rest=null;if(!IV.t0)ivLock(false);lsRest(null);
-    const end=new Date(),sec=Math.round((end-r.t0)/1000);
-    editSession(r.date,d=>{delete d.restNow;
-      if(r.ex){const e=d.ex[r.ex]||(d.ex[r.ex]={sets:[]});(e.rests=e.rests||[]).push({start:new Date(r.t0).toISOString(),end:end.toISOString(),sec,lo:r.lo,hi:r.hi})}
-      else (d.rests=d.rests||[]).push({name:r.name,start:new Date(r.t0).toISOString(),end:end.toISOString(),sec,lo:r.lo,hi:r.hi})});
-    render();return}
-  paintBar();
+/* end rests by key and log each one with its exercise */
+function endRests(keys,noRender){const end=new Date(),done=[];
+  keys.forEach(key=>{const r=rests.get(key);if(!r)return;rests.delete(key);restUnsched(r);done.push(r);restsEnded.add(key+"@"+new Date(r.t0).toISOString())});
+  if(!done.length){if(!noRender)paintBar();return}
+  done.forEach(r=>{const x={start:new Date(r.t0).toISOString(),end:end.toISOString(),sec:Math.round((end-r.t0)/1000),lo:r.lo,hi:r.hi};
+    editSession(r.date,d=>{putRests(d,r.date);
+      if(r.ex){const e=d.ex[r.ex]||(d.ex[r.ex]={sets:[]});(e.rests=e.rests||[]).push(x)}
+      else (d.rests=d.rests||[]).push(Object.assign({name:r.name},x))})});
+  lsRests();if(!rests.size&&!IV.t0)ivLock(false);
+  if(!noRender)render();
 }
-/* the bar: the running rest, or else the exercise in progress with a one-tap Start rest */
+/* what a rest's bar row says: the book's range for this lift, and in a pair when to start the other lift */
+function restStateTxt(r,s,st){
+  let cue="";const k=state.doc?.day||dayFor(state.date),pid=r.ex&&r.date===state.date&&partnerOf(r.ex,k);
+  if(pid){const pr=rests.get(pid),pe=entryFor(pid);
+    const since=(pr&&pr.t0>r.t0)||(pe&&(pe.done===true||(pe.sets||[]).some(x=>x&&Date.parse(x.at)>r.t0)));
+    if(!since&&s<r.lo)cue=s<PAIR_GAP?`${EX[pid].name} at ${fmtClock(PAIR_GAP)} · `:`${EX[pid].name} now · `}
+  return cue+(st==="early"?`ready at ${fmtClock(r.lo)} (target ${fmtClock(r.lo)}–${fmtClock(r.hi)})`:st==="ready"?"in the range: next set when you feel ready":`past ${fmtClock(r.hi)}: start the set`)}
+function restTick(){
+  if(!rests.size){clearInterval(restIv);restIv=null;return}
+  const now=Date.now(),bar=$("#restbar");
+  rests.forEach(r=>{const s=(now-r.t0)/1000,scale=r.hi*1.25,q=CSS.escape(r.key);
+    document.querySelectorAll(`[data-restlive="${q}"]`).forEach(n=>{n.textContent=fmtClock(s)});
+    const m=Math.floor(s/60);if(m>r.min){r.min=m;restChime(m,!r.osc,r.pitch)}
+    const row=bar&&bar.querySelector(`.rb-in[data-key="${q}"]`);if(!row)return;
+    const st=s<r.lo?"early":s<=r.hi?"ready":"late",txt=restStateTxt(r,s,st),sn=row.querySelector(".rb-state");
+    row.querySelector(".rb-time").textContent=fmtClock(s);row.querySelector(".rb-fill").style.width=Math.min(100,s/scale*100)+"%";
+    row.dataset.s=st;if(sn.textContent!==txt)sn.textContent=txt});
+}
+/* the bar: a row for each running rest, in session order, and the exercise in progress with a one-tap Start rest when it isn't resting */
 function paintBar(){
   const bar=$("#restbar");if(!bar)return;
-  const act=state.doc&&state.doc.active;
-  if(rest){bar.dataset.mode="rest";$("#rb-name").textContent="Rest · "+rest.name;bar.hidden=false}
-  else if(act&&act.lo&&act.hi){bar.dataset.mode="idle";$("#rb-name").textContent="In progress · "+act.name;bar.hidden=false}
-  else bar.hidden=true;
+  const act=state.doc&&state.doc.active,k=state.doc?.day||dayFor(state.date),it=PLAN[k]?dayItems(k):[];
+  const at=ex=>it.findIndex(x=>pickEx(x.b,x.i,k)===ex),lab=ex=>{const x=orderOn(k)&&it.find(y=>y.pair&&pickEx(y.b,y.i,k)===ex);return x?`<b>${x.lab}</b>`:""};
+  const rows=[...rests.values()].sort((a,b)=>((at(a.ex)+1||99)-(at(b.ex)+1||99))||a.t0-b.t0).map(r=>{const sc=r.hi*1.25;
+    return `<div class="rb-in" data-mode="rest" data-key="${esc(r.key)}" data-s="early"><a class="rb-name" href="#session" data-rbjump="${esc(r.ex||"")}">${lab(r.ex)}Rest · ${esc(r.name)}</a><span class="rb-time num" aria-live="off">0:00</span><button type="button" class="btn rb-stop" data-rbstop="${esc(r.key)}" aria-label="Stop the ${esc(r.name)} rest">${rests.size>1?"Stop":"Stop rest"}</button><span class="rb-track" aria-hidden="true"><span class="rb-fill"></span><span class="rb-lo" style="left:${r.lo/sc*100}%"></span><span class="rb-hi" style="left:${r.hi/sc*100}%"></span></span><span class="rb-state" role="status"></span></div>`});
+  if(act&&act.lo&&act.hi&&!rests.has(restKey(act.ex,act.name)))rows.push(`<div class="rb-in" data-mode="idle"><a class="rb-name" href="#session" data-rbjump="${esc(act.ex||"")}">${lab(act.ex)}In progress · ${esc(act.name)}</a><button type="button" class="btn rb-go" data-rbgo="1">Start rest</button></div>`);
+  bar.innerHTML=rows.join("");bar.hidden=!rows.length;bar.classList.toggle("multi",rows.length>1);
   document.body.classList.toggle("resting",!bar.hidden);
+  if(!bar.hidden){restTick();document.body.style.setProperty("--rbh",bar.offsetHeight+"px")}
 }
-/* after a refresh: pick the running rest back up from this device, or from the log */
-function restoreRest(){
-  if(rest)return;
-  let rec=null;try{rec=JSON.parse(localStorage.getItem("wk.restNow")||"null")}catch(e){}
-  for(const k in state.sessions){const r=state.sessions[k]&&state.sessions[k].restNow;if(r&&(!rec||Date.parse(r.start)>Date.parse(rec.start)))rec=Object.assign({date:k},r)}
-  if(!rec||!rec.lo||!rec.hi)return;
-  const t0=Date.parse(rec.start);
-  if(!(t0>0)||Date.now()-t0>REST_STALE){/* forgotten: close it out at its maximum so the log isn't left with a dangling timer */
-    lsRest(null);if(rec.date&&(state.sessions[rec.date]||{}).restNow)editSession(rec.date,d=>{delete d.restNow;
-      if(rec.ex){const e=d.ex[rec.ex]||(d.ex[rec.ex]={sets:[]});(e.rests=e.rests||[]).push({start:rec.start,end:null,sec:null,lo:rec.lo,hi:rec.hi,abandoned:true})}});return}
-  startRest(rec.lo,rec.hi,rec.name,rec.ex,{resume:true,t0,date:rec.date||state.date});
+/* after a refresh, and on every change to the log: pick up running rests from this device or from the log,
+   and drop the ones another device has ended (its log has the finished rest) */
+const restLogged=(d,ex,start)=>((ex?d?.ex?.[ex]?.rests:d?.rests)||[]).some(x=>x&&x.start===start);
+function restoreRest(){let changed=false;
+  rests.forEach(r=>{const st=new Date(r.t0).toISOString();if(restLogged(state.sessions[r.date],r.ex,st)){rests.delete(r.key);restUnsched(r);restsEnded.add(r.key+"@"+st);changed=true}});
+  const recs=new Map(),add=(rec,date)=>{if(!rec||typeof rec!=="object"||!rec.lo||!rec.hi||!rec.start)return;
+    const x=Object.assign({},rec,{ex:rec.ex||null,date:rec.date||date||state.date}),key=restKey(x.ex,x.name),cur=recs.get(key);
+    if(!cur||Date.parse(x.start)>Date.parse(cur.start))recs.set(key,x)};
+  try{const o=JSON.parse(localStorage.getItem("wk.restsNow")||"null");if(o&&typeof o==="object")Object.values(o).forEach(x=>add(x))}catch(e){}
+  try{add(JSON.parse(localStorage.getItem("wk.restNow")||"null"))}catch(e){}
+  for(const k in state.sessions){const d=state.sessions[k];if(!d)continue;add(d.restNow,k);if(d.restsNow&&typeof d.restsNow==="object")Object.values(d.restsNow).forEach(x=>add(x,k))}
+  recs.forEach((rec,key)=>{const r=rests.get(key);if((r&&new Date(r.t0).toISOString()===rec.start)||restsEnded.has(key+"@"+rec.start))return;
+    if(r&&r.t0>=Date.parse(rec.start))return;
+    const d=state.sessions[rec.date];if(restLogged(d,rec.ex,rec.start))return;
+    const t0=Date.parse(rec.start);
+    if(!(t0>0)||Date.now()-t0>REST_STALE){/* forgotten: close it out so the log isn't left with a dangling timer */
+      restsEnded.add(key+"@"+rec.start);
+      const holds=d&&((d.restNow&&d.restNow.start===rec.start)||(d.restsNow&&d.restsNow[key]&&d.restsNow[key].start===rec.start));
+      if(holds)editSession(rec.date,x=>{if(x.restNow&&x.restNow.start===rec.start)delete x.restNow;
+        if(x.restsNow&&x.restsNow[key]&&x.restsNow[key].start===rec.start){delete x.restsNow[key];if(!Object.keys(x.restsNow).length)delete x.restsNow}
+        if(rec.ex){const e=x.ex[rec.ex]||(x.ex[rec.ex]={sets:[]});(e.rests=e.rests||[]).push({start:rec.start,end:null,sec:null,lo:rec.lo,hi:rec.hi,abandoned:true})}});
+      return}
+    if(r){rests.delete(key);restUnsched(r)}
+    startRest(rec.lo,rec.hi,rec.name,rec.ex,{resume:true,t0,date:rec.date});changed=true});
+  lsRests();if(!rests.size&&!IV.t0)ivLock(false);
+  /* the exercise cards show which lifts are resting */
+  if(changed&&!editingNow())render();
 }
 let jumpedToActive=false;
 function jumpToActive(){const a=state.doc&&state.doc.active;if(!a)return;
   if(state.view==="focus"){focusSync();render();window.scrollTo({top:0});return}
   if(state.view!=="today"){goView("today")}
   const el=document.querySelector(`[data-exsheet="${a.ex}"]`);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}
+function jumpToEx(ex){if(!ex){jumpToActive();return}
+  if(state.view==="focus"){const {k,items}=focusItems(),x=items.find(y=>focusIds(y,k).includes(ex));if(x)focusCk=x.ck;render();window.scrollTo({top:0});return}
+  if(state.view!=="today"){goView("today")}
+  const el=document.querySelector(`[data-exsheet="${CSS.escape(ex)}"]`);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})}
 /* a chime at each full minute of rest: one beep at 1:00, two at 2:00, and so on, up to five */
-function restChime(m,snd){if(snd!==false)for(let i=0;i<Math.min(m,5);i++)ivBeep(784,.14,i*.24);try{navigator.vibrate&&navigator.vibrate(Array.from({length:Math.min(m,5)*2-1},(x,i)=>i%2?90:140))}catch(e){}}
-function restSched(){if(!rest)return;restUnsched();const ac=IV.ac;if(!ac||ac.state!=="running")return;
-  const s=(Date.now()-rest.t0)/1000,osc=[];
-  for(let m=Math.floor(s/60)+1;m<=15;m++){const at=m*60-s;for(let i=0;i<Math.min(m,5);i++){const o=ivBeep(784,.14,at+i*.24);if(o)osc.push(o)}}
-  rest.osc=osc}
-function restUnsched(){if(rest&&rest.osc){rest.osc.forEach(o=>{try{o.stop()}catch(e){}});rest.osc=null}}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&rest){ivLock(true);restSched()}});
-document.addEventListener("click",ev=>{const t=ev.target.closest("[data-rest],[data-reststop],#rb-stop,#rb-go,#rb-name");if(!t)return;
-  if(t.id==="rb-stop"||t.dataset.reststop){stopRest();return}
-  if(t.id==="rb-name"){ev.preventDefault();jumpToActive();return}
-  if(t.id==="rb-go"){const a=state.doc&&state.doc.active;if(a&&a.lo&&a.hi)startRest(a.lo,a.hi,a.name,a.ex);return}
+function restChime(m,snd,pitch){if(snd!==false)for(let i=0;i<Math.min(m,5);i++)ivBeep(pitch||784,.14,i*.24);try{navigator.vibrate&&navigator.vibrate(Array.from({length:Math.min(m,5)*2-1},(x,i)=>i%2?90:140))}catch(e){}}
+function restSched(r){if(!r||rests.get(r.key)!==r)return;restUnsched(r);const ac=IV.ac;if(!ac||ac.state!=="running")return;
+  const s=(Date.now()-r.t0)/1000,osc=[];
+  for(let m=Math.floor(s/60)+1;m<=15;m++){const at=m*60-s;for(let i=0;i<Math.min(m,5);i++){const o=ivBeep(r.pitch,.14,at+i*.24);if(o)osc.push(o)}}
+  r.osc=osc}
+function restUnsched(r){if(r&&r.osc){r.osc.forEach(o=>{try{o.stop()}catch(e){}});r.osc=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&rests.size){ivLock(true);rests.forEach(restSched)}});
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-rest],[data-reststop],[data-rbstop],[data-rbgo],[data-rbjump]");if(!t)return;
+  if(t.dataset.rbstop!=null){endRests([t.dataset.rbstop]);return}
+  if(t.dataset.reststop!=null){endRests([t.dataset.reststop]);return}
+  if(t.dataset.rbjump!=null){ev.preventDefault();jumpToEx(t.dataset.rbjump);return}
+  if(t.dataset.rbgo!=null){const a=state.doc&&state.doc.active;if(a&&a.lo&&a.hi)startRest(a.lo,a.hi,a.name,a.ex);return}
   const [lo,hi]=t.dataset.rest.split(",").map(Number);startRest(lo,hi,t.dataset.restname,t.dataset.restex)});
 /* interval timer: wall-clock based, so pauses and throttled tabs don't drift */
 const IV={n:null,acc:0,t0:null,iv:null,last:-1,cd:-1,ac:null,wl:null,talk:true};
@@ -2318,7 +2491,7 @@ function ivTick(){const p=ivPos();
   if(IV.last!==p.i){if(IV.last!==-1)ivCue(p.ph[p.i].k);IV.last=p.i;IV.cd=-1}
   const s=Math.ceil(p.left);if(s>=1&&s<=3&&s!==IV.cd){IV.cd=s;ivBeep(660,.08)}
   ivPaint()}
-function ivStop(){if(IV.t0){IV.acc=ivElapsed();IV.t0=null}clearInterval(IV.iv);IV.iv=null;ivLock(false)}
+function ivStop(){if(IV.t0){IV.acc=ivElapsed();IV.t0=null}clearInterval(IV.iv);IV.iv=null;if(!rests.size)ivLock(false)}
 /* mix beeps over Spotify/podcasts instead of pausing them (iOS 17+ Safari: navigator.audioSession) */
 function ivAudio(){try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
   if(!IV.ac){try{IV.ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{IV.ac&&IV.ac.resume()}catch(e){}}

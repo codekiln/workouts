@@ -1,0 +1,2410 @@
+{
+ "type": "workouts-log",
+ "version": 1,
+ "sessions": {
+  "2026-11-04": {
+   "date": "2026-11-04",
+   "day": "D4",
+   "ex": {
+    "back-ext": {
+     "sets": [
+      {
+       "load": 9,
+       "note": "yellow bar, arms extended; not to failure",
+       "reps": 12,
+       "rir": ""
+      },
+      {
+       "load": 12,
+       "note": "orange bar, arms extended; good form",
+       "reps": 13,
+       "rir": 0
+      }
+     ]
+    },
+    "incline-bench": {
+     "sets": [
+      {
+       "load": 95,
+       "note": "30° incline; 20 kg bar + 2×25 lb ≈ 95 lb",
+       "reps": 12,
+       "rir": 0
+      },
+      {
+       "load": 95,
+       "note": "45° incline",
+       "reps": 7,
+       "rir": 0
+      }
+     ]
+    },
+    "ohp": {
+     "sets": [
+      {
+       "load": 64,
+       "note": "20 kg bar + 2×10 lb ≈ 64 lb; effort not recorded",
+       "reps": 7,
+       "rir": ""
+      },
+      {
+       "load": 64,
+       "reps": 5,
+       "rir": 0
+      }
+     ]
+    },
+    "pull-up": {
+     "sets": [
+      {
+       "load": "",
+       "note": "bodyweight",
+       "reps": 9,
+       "rir": 0
+      },
+      {
+       "load": "",
+       "note": "bodyweight",
+       "reps": 5,
+       "rir": 0
+      },
+      {
+       "load": "",
+       "note": "bodyweight",
+       "reps": 5,
+       "rir": 0
+      }
+     ]
+    },
+    "sa-pulldown": {
+     "sets": [
+      {
+       "load": 32.5,
+       "reps": 12,
+       "rir": 0
+      },
+      {
+       "load": 32.5,
+       "reps": 12,
+       "rir": 0
+      },
+      {
+       "load": 37.5,
+       "note": "good form",
+       "reps": 8,
+       "rir": 0
+      }
+     ]
+    }
+   },
+   "notes": "Huberman Protocols Day 4: torso. Straight-arm cable pulldowns and back hyperextensions in place of conventional rows, which have caused back discomfort before. 12 work sets, 107 reps, 10 sets to failure. Next session: start from these loads and bench angles; check whether reps rise at the same load and whether the back stays comfortable. Duration not recorded.",
+   "updatedAt": "2026-11-06T15:45:00Z",
+   "updatedBy": "claude"
+  },
+  "2026-11-06": {
+   "date": "2026-11-06",
+   "day": "D7",
+   "ex": {
+    "chest-press": {
+     "notes": "80 × 10 without failure; try 90 lb next.",
+     "sets": [
+      {
+       "load": 70,
+       "note": "failure not recorded",
+       "reps": 10,
+       "rir": ""
+      },
+      {
+       "load": 80,
+       "note": "not to failure",
+       "reps": 10,
+       "rir": ""
+      }
+     ],
+     "warmups": [
+      {
+       "load": 40,
+       "reps": 10
+      }
+     ]
+    },
+    "cs-row": {
+     "notes": "One-arm dumbbell row in place of the chest-supported machine row. Try 40 lb per dumbbell next.",
+     "sets": [
+      {
+       "load": 30,
+       "note": "one-arm dumbbell row, per arm; not to failure",
+       "reps": 15,
+       "rir": ""
+      },
+      {
+       "load": 35,
+       "note": "one-arm dumbbell row, per arm",
+       "reps": 13,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": 22.5,
+       "reps": 10
+      }
+     ]
+    },
+    "curl": {
+     "sets": [
+      {
+       "load": 20,
+       "note": "per arm",
+       "reps": 10,
+       "rir": 0
+      },
+      {
+       "load": 20,
+       "note": "per arm; failed the eighth",
+       "reps": 7,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": 12.5,
+       "reps": 10
+      }
+     ]
+    },
+    "ohp": {
+     "sets": [
+      {
+       "load": 74.1,
+       "note": "felt good, about one rep left",
+       "reps": 7,
+       "rir": 1
+      },
+      {
+       "load": 74.1,
+       "reps": 4,
+       "rir": 0
+      },
+      {
+       "load": 69.1,
+       "note": "dropped 2.5 lb per side",
+       "reps": 4,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": 54.1,
+       "reps": 10
+      },
+      {
+       "load": 59.1,
+       "reps": 5
+      },
+      {
+       "load": 64.1,
+       "reps": 4
+      }
+     ]
+    },
+    "plank": {
+     "sets": [
+      {
+       "note": "not to failure",
+       "sec": 40
+      },
+      {
+       "note": "failure not recorded",
+       "sec": 45
+      }
+     ]
+    },
+    "pressdown": {
+     "notes": "Keep elbows close to the torso and upper arms still so the chest stays out of it.",
+     "sets": [
+      {
+       "load": 47.5,
+       "note": "effort shifted into the chest near the end",
+       "reps": 10,
+       "rir": 0
+      },
+      {
+       "load": 42.5,
+       "note": "failed the twelfth",
+       "reps": 11,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": 17.5,
+       "reps": 10
+      }
+     ]
+    }
+   },
+   "next": {
+    "chest-press": "90 lb",
+    "cs-row": "40 lb per arm",
+    "curl": "20 lb per arm",
+    "ohp": "74.1 lb, repeat and compare reps across sets",
+    "plank": "45–50 s",
+    "pressdown": "42.5 lb, focus on form"
+   },
+   "notes": "Imported from the ChatGPT voice-mode log. About 45 min, 6 exercises, 13 work sets. Dumbbell loads are per arm; overhead press loads include the 20 kg bar. One-arm dumbbell row done in place of the chest-supported machine row. Warm-ups aimed at about 40% of max; overhead press ramp sets at about 65% and 75% (targets, not measured).",
+   "updatedAt": "2026-11-13T12:30:00Z",
+   "updatedBy": "claude"
+  },
+  "2026-11-08": {
+   "date": "2026-11-08",
+   "day": "D2",
+   "ex": {
+    "back-squat": {
+     "sets": [
+      {
+       "end": "07:59",
+       "load": 104,
+       "reps": 8
+      },
+      {
+       "load": 104,
+       "reps": 8
+      },
+      {
+       "load": 104,
+       "reps": 8
+      }
+     ],
+     "warmups": [
+      {
+       "load": 44,
+       "reps": 10
+      },
+      {
+       "load": 64,
+       "reps": 10
+      },
+      {
+       "load": 79,
+       "reps": 4
+      }
+     ]
+    },
+    "calf-raise": {
+     "sets": [
+      {
+       "note": "Smith machine, 70 lb plates per side",
+       "reps": 13,
+       "start": "08:31"
+      },
+      {
+       "end": "08:33",
+       "note": "Smith machine, 70 lb plates per side",
+       "reps": 12,
+       "start": "08:32"
+      }
+     ],
+     "warmups": [
+      {
+       "note": "45 lb plates per side",
+       "reps": 10
+      }
+     ]
+    },
+    "rdl": {
+     "sets": [
+      {
+       "load": 114,
+       "reps": 8
+      },
+      {
+       "end": "08:15",
+       "load": 114,
+       "reps": 8
+      },
+      {
+       "load": 114,
+       "reps": 8
+      }
+     ],
+     "warmups": [
+      {
+       "load": 44,
+       "reps": 10
+      },
+      {
+       "load": 74,
+       "reps": 8
+      }
+     ]
+    },
+    "seated-row": {
+     "sets": [
+      {
+       "end": "08:23",
+       "load": 42.5,
+       "reps": 10,
+       "rir": 2
+      },
+      {
+       "end": "08:25",
+       "load": 42.5,
+       "reps": 10,
+       "start": "08:25"
+      }
+     ],
+     "warmups": [
+      {
+       "end": "08:21",
+       "load": 35,
+       "reps": 10
+      }
+     ]
+    }
+   },
+   "notes": "Week 2: light, technique-focused loads (about a 15-rep weight). Warm-up: 4 laps of a 9-laps-per-mile track (~0.44 mi). Oura strength tracking ~50 min. Back squat: 20 kg bar + 30 lb per side; rack latch 6 is a good height. RDL: 20 kg bar + 35 lb per side, straps (left one harder to secure); did 3 work sets, plan says 2; lower back taxed by the end, not painful. Seated cable row: first session, first work set ~2 reps in reserve. Calf raise: guided Cybex Smith machine, bar weight unknown; neck pad on work sets; first set near failure. Mobility circuit not done.",
+   "updatedAt": "2026-11-08T14:00:00Z",
+   "updatedBy": "claude",
+   "voice": {
+    "end": "08:34",
+    "start": "07:32"
+   }
+  },
+  "2026-11-10": {
+   "date": "2026-11-10",
+   "day": "D4",
+   "ex": {
+    "bench": {
+     "sets": [
+      {
+       "load": 114,
+       "note": "poor form",
+       "reps": 6,
+       "start": "06:26"
+      },
+      {
+       "load": 104,
+       "note": "incomplete descent; about 06:27 (approximate)",
+       "reps": 6
+      },
+      {
+       "end": "06:29",
+       "load": 94,
+       "note": "incomplete descent; done by 06:29",
+       "reps": 6
+      }
+     ],
+     "warmups": [
+      {
+       "load": 44,
+       "note": "empty 20 kg bar; time user-reported",
+       "reps": 13,
+       "start": "06:18"
+      },
+      {
+       "load": 64,
+       "note": "10 lb per side; felt light",
+       "reps": 10,
+       "start": "06:21"
+      },
+      {
+       "load": 84,
+       "note": "20 lb per side",
+       "reps": 4,
+       "start": "06:23"
+      }
+     ]
+    },
+    "pull-up": {
+     "sets": [
+      {
+       "load": "",
+       "note": "bodyweight, wide grip, to failure",
+       "reps": 6,
+       "rir": 0,
+       "start": "06:34"
+      },
+      {
+       "load": "",
+       "note": "bodyweight, straight bar, to failure",
+       "reps": 5,
+       "rir": 0
+      },
+      {
+       "load": "",
+       "note": "bodyweight, 4 full + 1 partial (partial not counted), to failure",
+       "partial": 1,
+       "reps": 4,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": "",
+       "note": "bodyweight",
+       "reps": 4,
+       "start": "06:32"
+      }
+     ]
+    },
+    "rfess": {
+     "sets": [
+      {
+       "load": 40,
+       "note": "per arm; R 8 at 06:44, L 8 at 06:45 (L not to failure)",
+       "reps": 8
+      },
+      {
+       "load": 45,
+       "note": "per arm; L 8 (RIR 2) at 06:47, R 10 (more possible, RIR not given)",
+       "reps": 8,
+       "rir": 2
+      }
+     ],
+     "warmups": [
+      {
+       "load": 20,
+       "note": "per arm; sides not recorded",
+       "reps": 10,
+       "start": "06:42"
+      }
+     ]
+    },
+    "steady": {
+     "sets": [
+      {
+       "min": 20,
+       "note": "elliptical, resistance 20; watched Huberman Day 4 video"
+      }
+     ]
+    }
+   },
+   "next": {
+    "rfess": "50 lb per arm (proposed, not lifted)"
+   },
+   "notes": "Week 2. Pallof press skipped: no usable demonstration, unsure how to do it. Split squat: legs treated as equal; the set-2 rep difference was a misjudged effort. Next-time candidate: 50 lb per arm (proposed, not lifted). Bench: form and range of motion slipped on every work set, so reconsider the work load. Timing unresolved: first set at 06:18 (user-reported) but arrival stated as 06:30; session ended 07:21.",
+   "skipped": [
+    "pallof"
+   ],
+   "updatedAt": "2026-11-10T14:00:00Z",
+   "updatedBy": "claude",
+   "voice": {
+    "arrival_stated": "06:30",
+    "end": "07:21",
+    "first_set": "06:18",
+    "timing_conflict": true
+   }
+  },
+  "2026-11-12": {
+   "date": "2026-11-12",
+   "day": "D6",
+   "ex": {
+    "stadium": {
+     "notes": "Run up, walk down. The steps are big, so the climb is like a series of small jumps. The walk down takes about twice as long as the run up. Sunlight in the eyes is a bonus. Custom choice, not in the book, but works well as high-intensity interval training.",
+     "sets": [
+      {
+       "min": 20,
+       "note": "sections 35 to 27 inclusive, one climb each",
+       "rounds": 9
+      }
+     ]
+    }
+   },
+   "notes": "Week 2. Intervals done as stadium run-ups instead of the rower or bike. 5 min warm-up + 20 min of intervals = 25 min total. Oura tracking started partway through, so its numbers cover only part of the session. Next week: start a HIIT workout with heart-rate tracking in Oura when leaving the gym for the stadium.",
+   "updatedAt": "2026-11-12T14:30:00Z",
+   "updatedBy": "claude"
+  },
+  "2026-11-13": {
+   "date": "2026-11-13",
+   "day": "D7",
+   "ex": {
+    "chest-press": {
+     "sets": [
+      {
+       "note": "done; load and reps not recovered (planned 90 lb)"
+      },
+      {
+       "end": "07:33",
+       "load": 100,
+       "note": "failed on the 8th",
+       "reps": 8
+      }
+     ],
+     "warmups": [
+      {
+       "load": 35,
+       "reps": 10,
+       "start": "07:27"
+      }
+     ]
+    },
+    "ohp": {
+     "sets": [
+      {
+       "end": "07:20",
+       "load": 65,
+       "note": "missed the 9th rep",
+       "reps": 8
+      },
+      {
+       "load": 65,
+       "note": "missed the 6th rep",
+       "reps": 5,
+       "start": "07:22"
+      },
+      {
+       "load": 55,
+       "note": "missed the 8th rep",
+       "reps": 7,
+       "start": "07:24"
+      }
+     ],
+     "warmups": [
+      {
+       "end": "07:11",
+       "load": 50,
+       "note": "45 lb bar + 2.5 lb per side",
+       "reps": 14
+      },
+      {
+       "end": "07:13",
+       "load": 55,
+       "note": "felt tough",
+       "reps": 8
+      },
+      {
+       "load": 55,
+       "reps": 6
+      }
+     ]
+    }
+   },
+   "notes": "Morning session only; a second workout may follow later today. Overhead press on a 45 lb bar. Energy good. Not logged this morning: chest-supported row, curls, pressdowns, plank, calf raise, mobility.",
+   "updatedAt": "2026-11-13T12:40:00Z",
+   "updatedBy": "claude",
+   "voice": {
+    "end": "07:34",
+    "start": "07:10",
+    "start_approx": true
+   }
+  },
+  "2026-11-15": {
+   "date": "2026-11-15",
+   "day": "D2",
+   "ex": {
+    "back-squat": {
+     "notes": "Too easy go up next time . I used a neck brace as well as a belt",
+     "sets": [
+      {
+       "load": 104,
+       "reps": 20,
+       "rir": 5
+      },
+      {
+       "load": 124,
+       "reps": 20,
+       "rir": 5
+      },
+      {
+       "load": 144,
+       "reps": 20,
+       "rir": 5
+      }
+     ],
+     "warmups": [
+      {
+       "load": 44,
+       "reps": 10
+      },
+      {
+       "load": 64,
+       "reps": 8
+      },
+      {
+       "load": 79,
+       "reps": 4
+      }
+     ]
+    },
+    "deadlift": {
+     "notes": "Go up next time",
+     "sets": [
+      {
+       "load": 109,
+       "reps": 15,
+       "rir": 4
+      },
+      {
+       "load": 114,
+       "reps": 15,
+       "rir": 5
+      }
+     ],
+     "warmups": [
+      {
+       "load": 44,
+       "reps": 10
+      }
+     ]
+    },
+    "leg-extension": {
+     "notes": "60 lbs was a tough warm up; probably",
+     "sets": [
+      {
+       "load": 100,
+       "reps": 14,
+       "rir": 0
+      },
+      {
+       "load": 110,
+       "reps": 10,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "load": 60,
+       "reps": 10
+      }
+     ]
+    }
+   },
+   "updatedAt": "2026-11-15T16:28:11.204Z",
+   "updatedBy": "page"
+  },
+  "2026-11-17": {
+   "bw": 138,
+   "date": "2026-11-17",
+   "day": "D4",
+   "ex": {
+    "back-ext": {
+     "sets": [
+      {
+       "at": "2026-11-17T17:36:11.123Z",
+       "load": 20,
+       "note": "Fail on 7",
+       "reps": 6,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-17T17:39:01.741Z",
+       "load": 15,
+       "reps": 9,
+       "rir": 1
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T17:24:28.700Z",
+       "load": 9,
+       "reps": 10
+      }
+     ]
+    },
+    "bench": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "30 is good for now. Just a bit of twinge right shoulder but not a problem yet. ",
+     "sets": [
+      {
+       "at": "2026-11-17T12:37:47.541Z",
+       "load": 94.1,
+       "reps": 16,
+       "rir": 0,
+       "side": 25
+      },
+      {
+       "at": "2026-11-17T12:42:10.455Z",
+       "load": 104.1,
+       "reps": 9,
+       "rir": 0,
+       "side": 30
+      },
+      {
+       "at": "2026-11-17T12:45:56.828Z",
+       "load": 104.1,
+       "reps": 8,
+       "side": 30
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T12:29:23.113Z",
+       "load": 48.5,
+       "note": "The rack on settings 16 is a little bit too high. It’s on the middle arm guards, but the middle rack upstairs Jim.",
+       "reps": 10,
+       "side": 2.2
+      },
+      {
+       "at": "2026-11-17T12:32:04.898Z",
+       "load": 74.1,
+       "reps": 8,
+       "side": 15
+      },
+      {
+       "at": "2026-11-17T12:34:12.171Z",
+       "load": 84.1,
+       "reps": 4,
+       "side": 20
+      }
+     ]
+    },
+    "dip": {
+     "done": true,
+     "sets": [
+      {
+       "at": "2026-11-17T17:20:49.039Z",
+       "load": "",
+       "reps": 10,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-17T17:25:28.660Z",
+       "load": "",
+       "reps": 9,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T17:16:38.989Z",
+       "note": "A bit hard!",
+       "reps": 5
+      }
+     ]
+    },
+    "dumbbell-fly": {
+     "done": true,
+     "sets": [
+      {
+       "at": "2026-11-17T12:55:51.907Z",
+       "load": 25,
+       "note": "Too light",
+       "reps": 20,
+       "rir": 4
+      },
+      {
+       "at": "2026-11-17T12:58:42.216Z",
+       "load": 30,
+       "note": "Just right",
+       "reps": 10,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T12:50:28.058Z",
+       "load": 10,
+       "reps": 10
+      }
+     ]
+    },
+    "dumbbell-row": {
+     "done": true,
+     "sets": [
+      {
+       "at": "2026-11-17T17:28:45.604Z",
+       "load": 35,
+       "reps": 15,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-17T17:33:50.214Z",
+       "load": 40,
+       "note": "14 r, 12 l",
+       "reps": 13,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T17:19:27.787Z",
+       "load": 22.2,
+       "reps": 10
+      }
+     ]
+    },
+    "pull-up": {
+     "done": true,
+     "sets": [
+      {
+       "at": "2026-11-17T13:01:37.414Z",
+       "load": "",
+       "note": "Fail on 9",
+       "reps": 9,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-17T13:05:08.162Z",
+       "load": "",
+       "note": "Fail on 6",
+       "reps": 5,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-17T13:09:11.210Z",
+       "load": "",
+       "note": "Fail on 4",
+       "reps": 3,
+       "rir": 0
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-17T12:43:38.301Z",
+       "reps": 4
+      }
+     ]
+    }
+   },
+   "notes": "It seems like it takes almost 10 minutes per exercise or more. In 40 min I barely completed bench press, dumbbell fly and pull ups. Yeah it took 45 minutes per exercise to complete three exercises!",
+   "updatedAt": "2026-11-17T17:39:04.708Z",
+   "updatedBy": "page"
+  },
+  "2026-11-20": {
+   "date": "2026-11-20",
+   "day": "D7",
+   "ex": {
+    "calf-raise": {
+     "done": true,
+     "notes": "Used bar, neck brace, ",
+     "rests": [
+      {
+       "end": "2026-11-20T20:09:56.337Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 101,
+       "start": "2026-11-20T20:08:15.545Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T20:07:48.491Z",
+       "load": 134,
+       "reps": 16,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T20:11:31.727Z",
+       "load": 154,
+       "reps": 15,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-20T20:04:13.303Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T20:06:02.612Z",
+       "load": 134,
+       "reps": 10
+      }
+     ]
+    },
+    "chin-up": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T18:59:13.571Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 68,
+       "start": "2026-11-20T18:58:05.381Z"
+      },
+      {
+       "end": "2026-11-20T19:03:03.545Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 189,
+       "start": "2026-11-20T18:59:55.023Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T18:59:51.646Z",
+       "load": "",
+       "reps": 10,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T19:03:31.967Z",
+       "load": "",
+       "reps": 8
+      }
+     ],
+     "startedAt": "2026-11-20T18:57:34.811Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T18:58:13.267Z",
+       "reps": 4
+      }
+     ]
+    },
+    "curl": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T19:07:20.270Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 93,
+       "start": "2026-11-20T19:05:46.900Z"
+      },
+      {
+       "end": "2026-11-20T19:10:26.824Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 100,
+       "start": "2026-11-20T19:08:47.028Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T19:08:31.444Z",
+       "load": 20,
+       "note": "Up to 5 alternating arms",
+       "reps": 8,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T19:11:57.010Z",
+       "load": 17.5,
+       "note": "Same time both arms",
+       "reps": 8,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-20T19:03:54.987Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T19:05:44.942Z",
+       "load": 10,
+       "reps": 10
+      }
+     ]
+    },
+    "hanging-leg-raise": {
+     "add": 0,
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T19:45:10.261Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 116,
+       "start": "2026-11-20T19:43:14.087Z"
+      },
+      {
+       "end": "2026-11-20T19:48:04.232Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 120,
+       "start": "2026-11-20T19:46:03.807Z"
+      },
+      {
+       "end": "2026-11-20T19:49:07.898Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 10,
+       "start": "2026-11-20T19:48:57.797Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T19:45:51.938Z",
+       "load": 0,
+       "reps": 7,
+       "rir": 2
+      },
+      {
+       "at": "2026-11-20T19:48:48.092Z",
+       "load": 0,
+       "reps": 10,
+       "rir": 1,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-20T19:42:20.205Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T19:43:12.276Z",
+       "note": "Tough! Thighs and hamstrings limit",
+       "reps": 6
+      }
+     ]
+    },
+    "lateral-raise": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T12:10:32.761Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 95,
+       "start": "2026-11-20T12:08:57.892Z"
+      },
+      {
+       "end": "2026-11-20T12:13:03.005Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 91,
+       "start": "2026-11-20T12:11:31.506Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T12:11:38.663Z",
+       "load": 15,
+       "note": "Decreasing range of motion on 10",
+       "reps": 9,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T12:14:07.430Z",
+       "load": 10,
+       "reps": 13
+      }
+     ],
+     "startedAt": "2026-11-20T12:06:47.353Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T12:08:22.512Z",
+       "load": 5,
+       "reps": 10
+      }
+     ]
+    },
+    "ohp": {
+     "barw": 44.1,
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T12:01:29.379Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 7,
+       "start": "2026-11-20T12:01:22.340Z"
+      },
+      {
+       "end": "2026-11-20T12:05:13.176Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 224,
+       "start": "2026-11-20T12:01:29.465Z"
+      },
+      {
+       "end": "2026-11-20T12:06:05.258Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 14,
+       "start": "2026-11-20T12:05:51.215Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T11:56:14.316Z",
+       "load": 64.1,
+       "note": "Go up to keep under 10 soon",
+       "reps": 12,
+       "rir": 0,
+       "side": 10
+      },
+      {
+       "at": "2026-11-20T12:01:08.945Z",
+       "load": 64.1,
+       "note": "May",
+       "reps": 9,
+       "rir": 0,
+       "side": 10
+      },
+      {
+       "at": "2026-11-20T12:05:57.236Z",
+       "load": 64.1,
+       "reps": 7,
+       "side": 10
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-20T11:44:02.725Z",
+       "load": 49.1,
+       "reps": 10,
+       "side": 2.5
+      },
+      {
+       "at": "2026-11-20T11:47:26.801Z",
+       "load": 54.1,
+       "reps": 8,
+       "side": 5
+      },
+      {
+       "at": "2026-11-20T11:51:54.943Z",
+       "load": 59.1,
+       "reps": 4,
+       "side": 7.5
+      }
+     ]
+    },
+    "overhead-cable-triceps-extension": {
+     "done": true,
+     "notes": "Notch 2 top setting ",
+     "rests": [
+      {
+       "end": "2026-11-20T19:18:13.705Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 182,
+       "start": "2026-11-20T19:15:11.335Z"
+      },
+      {
+       "end": "2026-11-20T19:23:05.329Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 189,
+       "start": "2026-11-20T19:19:56.572Z"
+      },
+      {
+       "end": "2026-11-20T19:28:42.935Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 245,
+       "start": "2026-11-20T19:24:38.155Z"
+      },
+      {
+       "end": "2026-11-20T19:29:48.936Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 4,
+       "start": "2026-11-20T19:29:44.560Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T19:25:16.876Z",
+       "load": 30,
+       "reps": 15,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T19:25:22.925Z",
+       "load": 30,
+       "reps": 13,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T19:29:38.454Z",
+       "load": 30,
+       "reps": 12,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-20T19:13:36.636Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T19:14:40.387Z",
+       "load": 20,
+       "reps": 10
+      }
+     ]
+    },
+    "pressdown": {
+     "done": true,
+     "notes": "After watching Huberman‘s video, I realize that he actually uses the cable for both rather than the bar on this one",
+     "rests": [
+      {
+       "end": "2026-11-20T19:36:10.943Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 260,
+       "start": "2026-11-20T19:31:51.176Z"
+      },
+      {
+       "end": "2026-11-20T19:39:13.224Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 182,
+       "start": "2026-11-20T19:36:11.020Z"
+      },
+      {
+       "end": "2026-11-20T19:41:46.945Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 100,
+       "start": "2026-11-20T19:40:06.922Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T19:19:33.007Z",
+       "load": 30,
+       "note": "used rope pull down",
+       "reps": 10,
+       "rir": 0,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-20T19:24:28.401Z",
+       "load": 30,
+       "note": "Used rope",
+       "reps": 11,
+       "rir": 0,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-20T19:30:51.856Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T19:31:49.823Z",
+       "load": 22.5,
+       "reps": 10
+      }
+     ]
+    },
+    "prone-wrist-curl": {
+     "done": true,
+     "notes": "This is tricky. Go watch his video a few times. Set four minutes and 18 seconds 20 seconds",
+     "rests": [
+      {
+       "end": "2026-11-20T19:52:42.427Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 29,
+       "start": "2026-11-20T19:52:13.445Z"
+      },
+      {
+       "end": "2026-11-20T20:04:13.230Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 158,
+       "start": "2026-11-20T20:01:35.504Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T19:50:47.190Z",
+       "l": 19,
+       "load": 12.5,
+       "lr": 1,
+       "note": "Still don’t have the hang ov this",
+       "r": 22,
+       "reps": 19,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T19:53:39.875Z",
+       "l": 12,
+       "load": 12.5,
+       "lr": 1,
+       "r": 16,
+       "reps": 12,
+       "rir": 1,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-20T19:57:59.187Z",
+       "l": 30,
+       "load": 12.5,
+       "lr": 1,
+       "note": "Between 6 and 10 notch 0 highest; after watching its more at elbow level",
+       "r": 22,
+       "reps": 22,
+       "rir": 1
+      },
+      {
+       "at": "2026-11-20T20:01:23.050Z",
+       "l": 14,
+       "load": 12.5,
+       "lr": 1,
+       "note": "Used just beneath notch 4",
+       "r": 16,
+       "reps": 14,
+       "rir": 1,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-20T19:49:07.978Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T19:49:20.953Z",
+       "load": 7.5,
+       "reps": 10
+      }
+     ]
+    },
+    "rear-delt-fly": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-20T12:18:16.746Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 106,
+       "start": "2026-11-20T12:16:30.345Z"
+      },
+      {
+       "end": "2026-11-20T12:22:17.702Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 105,
+       "start": "2026-11-20T12:20:33.171Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-20T12:19:42.655Z",
+       "load": 5,
+       "reps": 20,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-20T12:23:41.524Z",
+       "load": 7.5,
+       "reps": 15,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-20T12:15:23.075Z",
+     "warmups": [
+      {
+       "at": "2026-11-20T12:16:28.551Z",
+       "load": 5,
+       "reps": 10
+      }
+     ]
+    }
+   },
+   "grpMin": {
+    "Shoulders": 43
+   },
+   "updatedAt": "2026-11-20T20:11:46.399Z",
+   "updatedBy": "page"
+  },
+  "2026-11-22": {
+   "date": "2026-11-22",
+   "day": "D2",
+   "ex": {
+    "back-squat": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "Used belt. Shoeless after warmup set 1. Go up. ",
+     "rests": [
+      {
+       "end": "2026-11-22T16:20:02.077Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 54,
+       "start": "2026-11-22T16:19:07.634Z"
+      },
+      {
+       "end": "2026-11-22T16:25:55.377Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 179,
+       "start": "2026-11-22T16:22:55.929Z"
+      },
+      {
+       "end": "2026-11-22T16:30:00.266Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 198,
+       "start": "2026-11-22T16:26:42.067Z"
+      },
+      {
+       "end": "2026-11-22T16:35:24.500Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 194,
+       "start": "2026-11-22T16:32:10.012Z"
+      },
+      {
+       "end": "2026-11-22T16:41:05.261Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 215,
+       "start": "2026-11-22T16:37:29.768Z"
+      },
+      {
+       "end": "2026-11-22T16:46:36.631Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 242,
+       "start": "2026-11-22T16:42:34.486Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-22T16:32:05.324Z",
+       "load": 149.1,
+       "note": "Too easy go up",
+       "reps": 20,
+       "rir": 4,
+       "side": 52.5
+      },
+      {
+       "at": "2026-11-22T16:37:25.777Z",
+       "load": 174.1,
+       "note": "Rack on 6 feels too high go down",
+       "reps": 15,
+       "rir": 4,
+       "side": 65
+      },
+      {
+       "at": "2026-11-22T16:42:31.975Z",
+       "load": 184.1,
+       "note": "Used the lock for security",
+       "reps": 13,
+       "rir": 2,
+       "side": 70
+      }
+     ],
+     "startedAt": "2026-11-22T16:17:23.927Z",
+     "warmups": [
+      {
+       "at": "2026-11-22T16:19:03.194Z",
+       "load": 60.1,
+       "note": "Front squat by mistake",
+       "reps": 8,
+       "side": 8
+      },
+      {
+       "at": "2026-11-22T16:22:46.396Z",
+       "load": 99.1,
+       "note": "Tough! Oh wait I was doing front squat!",
+       "reps": 6,
+       "side": 27.5
+      },
+      {
+       "at": "2026-11-22T16:26:25.478Z",
+       "load": 114.1,
+       "note": "Back squat with neck brace and barefoot. Much easier",
+       "reps": 4,
+       "side": 35
+      }
+     ]
+    },
+    "calf-raise": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "Go up or stay at 70 per side",
+     "rests": [
+      {
+       "end": "2026-11-22T17:27:49.108Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 185,
+       "start": "2026-11-22T17:24:44.283Z"
+      },
+      {
+       "end": "2026-11-22T17:34:47.791Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 123,
+       "start": "2026-11-22T17:32:44.614Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-22T17:29:17.837Z",
+       "load": 154.1,
+       "reps": 20,
+       "rir": 4,
+       "side": 55
+      },
+      {
+       "at": "2026-11-22T17:32:24.076Z",
+       "load": 174.1,
+       "reps": 15,
+       "rir": 1,
+       "rom": 1,
+       "side": 65
+      },
+      {
+       "at": "2026-11-22T17:34:38.122Z",
+       "load": 174.1,
+       "reps": 15,
+       "rir": 1,
+       "rom": 1,
+       "side": 65
+      },
+      {
+       "at": "2026-11-22T17:37:25.297Z",
+       "load": 184.1,
+       "reps": 13,
+       "side": 70
+      }
+     ],
+     "warmups": [
+      {
+       "at": "2026-11-22T17:24:26.767Z",
+       "load": 84.1,
+       "reps": 10,
+       "side": 20
+      }
+     ]
+    },
+    "deadlift": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "With belt, barefoot, with straps. Romanian ",
+     "rests": [
+      {
+       "end": "2026-11-22T16:51:38.671Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 106,
+       "start": "2026-11-22T16:49:52.540Z"
+      },
+      {
+       "end": "2026-11-22T16:56:48.064Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 195,
+       "start": "2026-11-22T16:53:32.954Z"
+      },
+      {
+       "end": "2026-11-22T17:01:43.549Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 166,
+       "start": "2026-11-22T16:58:57.274Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-22T16:53:21.149Z",
+       "load": 119.1,
+       "reps": 15,
+       "rir": 5,
+       "side": 37.5
+      },
+      {
+       "at": "2026-11-22T16:58:41.843Z",
+       "load": 134.1,
+       "note": "Go up",
+       "reps": 14,
+       "rir": 2,
+       "side": 45
+      }
+     ],
+     "startedAt": "2026-11-22T16:46:59.952Z",
+     "warmups": [
+      {
+       "at": "2026-11-22T16:49:43.261Z",
+       "load": 49.1,
+       "reps": 10,
+       "side": 2.5
+      }
+     ]
+    },
+    "leg-extension": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-22T17:05:36.656Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 123,
+       "start": "2026-11-22T17:03:33.560Z"
+      },
+      {
+       "end": "2026-11-22T17:09:15.210Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 95,
+       "start": "2026-11-22T17:07:40.681Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-22T17:06:54.808Z",
+       "load": 110,
+       "note": "Tough! Near fail",
+       "reps": 15,
+       "rir": 1
+      },
+      {
+       "at": "2026-11-22T17:10:23.038Z",
+       "load": 115,
+       "reps": 15,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-22T17:01:55.020Z",
+     "warmups": [
+      {
+       "at": "2026-11-22T17:03:31.898Z",
+       "load": 45,
+       "reps": 10
+      }
+     ]
+    },
+    "seated-leg-curl": {
+     "done": true,
+     "notes": "3 on thigh adjustment, 1 on front calf adjustment, 2 on back calf angle adjustment ",
+     "rests": [
+      {
+       "end": "2026-11-22T17:15:38.146Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 100,
+       "start": "2026-11-22T17:13:57.794Z"
+      },
+      {
+       "end": "2026-11-22T17:18:19.398Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 57,
+       "start": "2026-11-22T17:17:22.758Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-22T17:17:26.420Z",
+       "load": 70,
+       "note": "Tough!",
+       "reps": 10,
+       "rir": 1,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-22T17:19:33.288Z",
+       "load": 70,
+       "reps": 15,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-22T17:10:41.675Z",
+     "warmups": [
+      {
+       "at": "2026-11-22T17:13:19.598Z",
+       "load": 55,
+       "reps": 10
+      }
+     ]
+    },
+    "sumo-rot": {
+     "sets": [],
+     "startedAt": "2026-11-22T16:20:02.085Z"
+    }
+   },
+   "updatedAt": "2026-11-22T17:39:44.209Z",
+   "updatedBy": "page"
+  },
+  "2026-11-24": {
+   "date": "2026-11-24",
+   "day": "D4",
+   "ex": {
+    "back-ext": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-24T11:18:57.772Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 33,
+       "start": "2026-11-24T11:18:24.772Z"
+      },
+      {
+       "end": "2026-11-24T11:30:53.838Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 276,
+       "start": "2026-11-24T11:26:17.628Z"
+      },
+      {
+       "end": "2026-11-24T11:59:28.361Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 124,
+       "start": "2026-11-24T11:57:24.448Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:26:04.400Z",
+       "load": 24,
+       "note": "Red bar arms wide tough",
+       "reps": 8,
+       "rir": 0,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-24T11:57:28.650Z",
+       "load": 24,
+       "reps": 8,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-24T11:16:48.784Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:18:18.232Z",
+       "load": 9,
+       "note": "Yellow bar arms wide",
+       "reps": 10
+      }
+     ]
+    },
+    "bench": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "It works pretty well at the reverse side of the rack to pull the bench way out and do it about halfway on the arm lifts",
+     "rests": [
+      {
+       "end": "2026-11-24T11:15:26.206Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 86,
+       "start": "2026-11-24T11:13:59.835Z"
+      },
+      {
+       "end": "2026-11-24T11:21:52.587Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 27,
+       "start": "2026-11-24T11:21:25.488Z"
+      },
+      {
+       "end": "2026-11-24T11:40:09.971Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 119,
+       "start": "2026-11-24T11:38:10.987Z"
+      },
+      {
+       "end": "2026-11-24T11:47:35.275Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 217,
+       "start": "2026-11-24T11:43:58.060Z"
+      },
+      {
+       "end": "2026-11-24T12:00:49.816Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 72,
+       "start": "2026-11-24T11:59:38.016Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:43:20.215Z",
+       "load": 104.1,
+       "reps": 8,
+       "rir": 0,
+       "side": 30
+      },
+      {
+       "at": "2026-11-24T11:59:34.021Z",
+       "load": 104.1,
+       "reps": 7,
+       "rir": 0,
+       "side": 30
+      },
+      {
+       "at": "2026-11-24T12:04:21.757Z",
+       "load": 104.1,
+       "note": "Tough",
+       "reps": 7,
+       "rir": 0,
+       "side": 30
+      }
+     ],
+     "startedAt": "2026-11-24T11:12:00.181Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:13:53.686Z",
+       "load": 44.1,
+       "reps": 10,
+       "side": 0
+      },
+      {
+       "at": "2026-11-24T11:21:20.327Z",
+       "load": 69.1,
+       "reps": 8,
+       "side": 12.5
+      },
+      {
+       "at": "2026-11-24T11:37:04.325Z",
+       "load": 79.1,
+       "reps": 4,
+       "side": 17.5
+      }
+     ]
+    },
+    "dip": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-24T11:41:53.961Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 58,
+       "start": "2026-11-24T11:40:55.748Z"
+      },
+      {
+       "end": "2026-11-24T12:12:56.504Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 83,
+       "start": "2026-11-24T12:11:33.402Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T12:11:30.350Z",
+       "load": "",
+       "reps": 9,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-24T12:21:03.200Z",
+       "load": "",
+       "reps": 8,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-24T11:40:09.972Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:40:53.294Z",
+       "reps": 6
+      }
+     ]
+    },
+    "dumbbell-fly": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-24T11:36:03.545Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 38,
+       "start": "2026-11-24T11:35:25.177Z"
+      },
+      {
+       "end": "2026-11-24T11:55:53.563Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 69,
+       "start": "2026-11-24T11:54:44.598Z"
+      },
+      {
+       "end": "2026-11-24T12:15:33.391Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 91,
+       "start": "2026-11-24T12:14:02.254Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:54:34.915Z",
+       "load": 20,
+       "note": "20 per arm too much go down",
+       "reps": 10,
+       "rir": 0,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-24T12:13:52.318Z",
+       "load": 17.5,
+       "reps": 9,
+       "rir": 0,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-24T11:34:04.545Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:35:21.950Z",
+       "load": 10,
+       "reps": 10
+      }
+     ]
+    },
+    "dumbbell-row": {
+     "done": true,
+     "notes": "On the warm-up, I did the right arm and then the push-up and I forgot the left arm. The lesson here is that I should not go to another exercise in between arms.",
+     "rests": [
+      {
+       "end": "2026-11-24T11:31:44.415Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 51,
+       "start": "2026-11-24T11:30:53.839Z"
+      },
+      {
+       "end": "2026-11-24T11:49:46.694Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 126,
+       "start": "2026-11-24T11:47:40.789Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:30:11.752Z",
+       "load": 40,
+       "note": "Tough",
+       "reps": 10,
+       "rir": 1
+      },
+      {
+       "at": "2026-11-24T11:45:48.258Z",
+       "l": 12,
+       "load": 40,
+       "lr": 1,
+       "r": 13,
+       "reps": 12,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-24T11:18:57.841Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:19:57.082Z",
+       "load": 15,
+       "reps": 10
+      }
+     ]
+    },
+    "hanging-leg-raise": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-24T11:34:04.545Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 27,
+       "start": "2026-11-24T11:33:38.044Z"
+      },
+      {
+       "end": "2026-11-24T11:52:41.516Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 61,
+       "start": "2026-11-24T11:51:40.282Z"
+      },
+      {
+       "end": "2026-11-24T12:03:18.299Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 91,
+       "start": "2026-11-24T12:01:47.339Z"
+      },
+      {
+       "end": "2026-11-24T12:10:45.012Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 124,
+       "start": "2026-11-24T12:08:40.526Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:51:08.175Z",
+       "load": "",
+       "note": "Used hand grip sideways",
+       "reps": 8,
+       "rir": 1,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-24T12:05:14.687Z",
+       "load": "",
+       "reps": 8,
+       "rir": 1
+      },
+      {
+       "at": "2026-11-24T12:08:34.368Z",
+       "load": "",
+       "reps": 10,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-24T11:31:44.415Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:33:07.459Z",
+       "note": "Short range of motion on the Settings was pausing for two seconds with legs extended. I should use the dedicated machine or the one with the Pilates mat on my back.",
+       "reps": 7
+      }
+     ]
+    },
+    "pull-up": {
+     "done": true,
+     "notes": "I use the back of the rack during the same time as the bench press that worked pretty well",
+     "rests": [
+      {
+       "end": "2026-11-24T11:16:48.714Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 42,
+       "start": "2026-11-24T11:16:06.707Z"
+      },
+      {
+       "end": "2026-11-24T11:23:49.954Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 69,
+       "start": "2026-11-24T11:22:40.570Z"
+      },
+      {
+       "end": "2026-11-24T12:20:10.207Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 199,
+       "start": "2026-11-24T12:16:51.320Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-24T11:22:39.134Z",
+       "load": "",
+       "reps": 7,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-24T11:48:47.572Z",
+       "load": "",
+       "note": "Barely made it to eyes. After the dumbbell row",
+       "reps": 3,
+       "rir": 0,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-24T12:16:25.292Z",
+       "load": "",
+       "note": "Light twinge right shoulder no pain though",
+       "reps": 7,
+       "rir": 0,
+       "rom": 1
+      }
+     ],
+     "startedAt": "2026-11-24T11:15:26.283Z",
+     "warmups": [
+      {
+       "at": "2026-11-24T11:15:32.792Z",
+       "reps": 4
+      }
+     ]
+    }
+   },
+   "updatedAt": "2026-11-24T12:21:08.843Z",
+   "updatedBy": "page"
+  },
+  "2026-11-29": {
+   "date": "2026-11-29",
+   "day": "D2",
+   "durMin": 73,
+   "ex": {
+    "back-squat": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "Used belt. Recovering from injury; tried going up to 80 per side but backed off. It did help to have locks and guard arms raised to 13. After 3rd work set lower right back soreness",
+     "rests": [
+      {
+       "end": "2026-11-29T12:33:58.505Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 199,
+       "start": "2026-11-29T12:30:39.331Z"
+      },
+      {
+       "end": "2026-11-29T12:37:14.644Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 192,
+       "start": "2026-11-29T12:34:02.938Z"
+      },
+      {
+       "end": "2026-11-29T12:40:48.951Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 181,
+       "start": "2026-11-29T12:37:47.707Z"
+      },
+      {
+       "end": "2026-11-29T12:45:43.268Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 192,
+       "start": "2026-11-29T12:42:31.530Z"
+      },
+      {
+       "end": "2026-11-29T12:49:00.283Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 91,
+       "start": "2026-11-29T12:47:28.923Z"
+      },
+      {
+       "end": "2026-11-29T13:05:20.451Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 197,
+       "start": "2026-11-29T13:02:03.338Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-29T12:42:18.864Z",
+       "load": 184.1,
+       "note": "Lower guard on 13 for security helps. Not quite 90 degrees with knees. Tough but not impossible.",
+       "reps": 15,
+       "rir": 4,
+       "rom": 1,
+       "side": 70
+      },
+      {
+       "at": "2026-11-29T12:47:10.065Z",
+       "load": 194.1,
+       "note": "Next, use locks",
+       "reps": 10,
+       "rir": 4,
+       "rom": 1,
+       "side": 75
+      },
+      {
+       "at": "2026-11-29T13:01:50.116Z",
+       "load": 194.1,
+       "reps": 10,
+       "rir": 4,
+       "rom": 1,
+       "side": 75
+      }
+     ],
+     "startedAt": "2026-11-29T12:27:38.919Z",
+     "warmups": [
+      {
+       "at": "2026-11-29T12:30:34.897Z",
+       "load": 79.1,
+       "reps": 10,
+       "side": 17.5
+      },
+      {
+       "at": "2026-11-29T12:33:51.055Z",
+       "load": 124.1,
+       "note": "Lower bar guard arms at 14 for security; could be at 13 but it is fine",
+       "reps": 8,
+       "side": 40
+      },
+      {
+       "at": "2026-11-29T12:37:46.080Z",
+       "load": 134.1,
+       "reps": 4,
+       "side": 45
+      }
+     ]
+    },
+    "calf-raise": {
+     "barw": 44.1,
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-29T13:11:12.877Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 95,
+       "start": "2026-11-29T13:09:37.839Z"
+      },
+      {
+       "end": "2026-11-29T13:20:11.768Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 99,
+       "start": "2026-11-29T13:18:32.739Z"
+      },
+      {
+       "end": "2026-11-29T13:30:20.020Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 195,
+       "start": "2026-11-29T13:27:05.077Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-29T13:18:05.149Z",
+       "load": 184.1,
+       "note": "Right bar slipping out of guides",
+       "reps": 15,
+       "rir": 2,
+       "rom": 1,
+       "side": 70
+      },
+      {
+       "at": "2026-11-29T13:26:58.802Z",
+       "load": 204.1,
+       "reps": 13,
+       "side": 80
+      }
+     ],
+     "startedAt": "2026-11-29T13:08:27.612Z",
+     "warmups": [
+      {
+       "at": "2026-11-29T13:09:34.430Z",
+       "load": 74.1,
+       "reps": 10,
+       "side": 15
+      }
+     ]
+    },
+    "deadlift": {
+     "barw": 44.1,
+     "done": true,
+     "notes": "Been a bit injured in lower back last couple days since Wednesday evening; taking it easy today",
+     "rests": [
+      {
+       "end": "2026-11-29T12:59:10.020Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 134,
+       "start": "2026-11-29T12:56:55.533Z"
+      },
+      {
+       "end": "2026-11-29T13:16:30.559Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 189,
+       "start": "2026-11-29T13:13:21.189Z"
+      },
+      {
+       "end": "2026-11-29T13:25:48.949Z",
+       "hi": 300,
+       "lo": 180,
+       "sec": 203,
+       "start": "2026-11-29T13:22:26.072Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-29T13:13:12.433Z",
+       "load": 134.1,
+       "reps": 10,
+       "rir": 5,
+       "side": 45
+      },
+      {
+       "at": "2026-11-29T13:22:17.483Z",
+       "load": 144.1,
+       "reps": 14,
+       "rir": 2,
+       "side": 50
+      }
+     ],
+     "startedAt": "2026-11-29T12:54:14.001Z",
+     "warmups": [
+      {
+       "at": "2026-11-29T12:56:52.619Z",
+       "load": 54.1,
+       "reps": 10,
+       "side": 5
+      }
+     ]
+    },
+    "leg-extension": {
+     "done": true,
+     "rests": [
+      {
+       "end": "2026-11-29T12:50:56.512Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 32,
+       "start": "2026-11-29T12:50:24.272Z"
+      },
+      {
+       "end": "2026-11-29T13:08:26.765Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 93,
+       "start": "2026-11-29T13:06:53.812Z"
+      },
+      {
+       "end": "2026-11-29T13:34:28.549Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 182,
+       "start": "2026-11-29T13:31:26.576Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-29T13:06:48.990Z",
+       "load": 120,
+       "reps": 12,
+       "rir": 0
+      },
+      {
+       "at": "2026-11-29T13:31:21.140Z",
+       "load": 120,
+       "reps": 13,
+       "rir": 0
+      }
+     ],
+     "startedAt": "2026-11-29T12:49:00.284Z",
+     "warmups": [
+      {
+       "at": "2026-11-29T12:50:11.356Z",
+       "load": 50,
+       "reps": 10
+      }
+     ]
+    },
+    "seated-leg-curl": {
+     "done": true,
+     "notes": "2, 2, 3 left to right on adjustments. Next time,  try getting pad closer to ankles as per video. BTW don’t do 2 on thigh because you might get stuck",
+     "rests": [
+      {
+       "end": "2026-11-29T12:54:14.001Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 59,
+       "start": "2026-11-29T12:53:15.134Z"
+      },
+      {
+       "end": "2026-11-29T13:37:57.529Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 118,
+       "start": "2026-11-29T13:35:59.605Z"
+      },
+      {
+       "end": "2026-11-29T13:40:45.617Z",
+       "hi": 180,
+       "lo": 90,
+       "sec": 92,
+       "start": "2026-11-29T13:39:13.714Z"
+      }
+     ],
+     "sets": [
+      {
+       "at": "2026-11-29T13:35:44.969Z",
+       "load": 70,
+       "reps": 12,
+       "rir": 1,
+       "rom": 1
+      },
+      {
+       "at": "2026-11-29T13:39:05.377Z",
+       "load": 70,
+       "reps": 12,
+       "rir": 1
+      }
+     ],
+     "startedAt": "2026-11-29T12:50:56.513Z",
+     "warmups": [
+      {
+       "at": "2026-11-29T12:52:43.057Z",
+       "load": 30,
+       "reps": 10
+      }
+     ]
+    }
+   },
+   "notes": "Listened to two different albums from Jane’s Addiction. I alternated through. I had a hard time finding the settings for the sequence need to spend more time making more intuitive but it worked well to do the warm-ups for the other exercise as well as working on the back squat afterwards, my lower right back is a little bit sore. I think I might’ve pushed it a little bit too much.",
+   "updatedAt": "2026-11-29T13:41:59.006Z",
+   "updatedBy": "page"
+  }
+ }
+}
